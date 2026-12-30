@@ -99,7 +99,7 @@ const featured = ['build-your-first-bot', 'add-an-intent', 'action-logs'].map((i
 				<p>Start with the troubleshooting guides.</p>
 			</div>
 			<ul class="kn-fix__list">
-				{fixes.map((a) => <li><a href={`/${a.id}/`}>{a.title}</a></li>)}
+				{fixes.map((a) => <li><a href={`/${a.id}/`}><span>{a.title}</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>)}
 			</ul>
 		</section>
 

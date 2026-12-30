@@ -2209,9 +2209,10 @@ h3 {
 .kn-lp__meta { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-top: 0.25rem; }
 .kn-lp__tag, .kn-lp__len, .kn-lp__done { padding: 0.1rem 0.6rem; border-radius: 999px; font-size: 0.85rem; font-weight: 600; background: var(--kn-tint); color: var(--sl-color-gray-2); }
 .kn-lp__len { display: inline-flex; align-items: center; gap: 0.35rem; }
-.kn-lp__done { display: none; background: var(--sl-color-purple-low); color: var(--sl-color-purple-high); }
+.kn-lp__done { display: none; background: var(--sl-color-blue-low); color: var(--sl-color-blue-high); }
 .kn-lp__step[data-done] .kn-lp__done { display: inline-block; }
-.kn-lp__step[data-done] .kn-lp__node { background: var(--sl-color-purple); color: #fff; }
+.kn-lp__step[data-done] .kn-lp__node { background: var(--sl-color-blue); color: #fff; }
+:root[data-theme='dark'] .kn-lp__step[data-done] .kn-lp__node { color: var(--sl-color-black); }
 .kn-lp__step[data-done] .kn-lp__node b { display: none; }
 .kn-lp__step[data-done] .kn-lp__node svg { display: block; }
 

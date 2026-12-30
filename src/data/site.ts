@@ -15,9 +15,9 @@ export const categories = [
 export const firstBotPath = [
   { slug: 'getting-started/create-your-first-bot', label: 'Create your first bot' },
   { slug: 'getting-started/add-an-intent', label: 'Add an intent and training phrases' },
-  { slug: 'actions/api-action', label: 'Add an API action' },
-  { slug: 'conversation-design/connect-intent-to-action', label: 'Connect an intent to an action' },
-  { slug: 'test-and-train/train-and-test-your-bot', label: 'Train your bot and test it' },
+  { slug: 'conversation-design/text-and-button-responses', label: 'Add utterances (the bot\'s replies)' },
+  { slug: 'conversation-design/connect-responses-with-rule-stories', label: 'Connect an intent to a reply' },
+  { slug: 'conversation-design/train-and-test-responses', label: 'Train your bot and test it' },
 ] as const;
 
 export const navLinks = [

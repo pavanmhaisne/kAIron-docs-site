@@ -72,6 +72,13 @@ const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`;
 </StarlightPage>
 
 <script>
+	// The title block stays under the top bar; the topic menu and the scroll offsets sit below it.
+	const head = document.querySelector<HTMLElement>('.kn-tp__head');
+	if (head) {
+		const setH = () => document.documentElement.style.setProperty('--kn-tp-head', `${head.offsetHeight}px`);
+		setH();
+		new ResizeObserver(setH).observe(head);
+	}
 	const secs = [...document.querySelectorAll<HTMLElement>('[data-tp-sec]')];
 	const links = new Map([...document.querySelectorAll<HTMLAnchorElement>('[data-tp-link]')].map((a) => [a.dataset.tpLink!, a]));
 

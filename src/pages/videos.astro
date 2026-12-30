@@ -13,11 +13,13 @@ const used = categories.filter((c) => videos.some((v) => v.category === c.id));
 		<header class="kn-videos-head">
 			<h1>Videos</h1>
 			<p class="kn-hero__lede">Short screen recordings that go with the guides. Play one here, or open the guide to follow the steps.</p>
+		</header>
+		<div class="kn-vfilter">
 			<div class="kn-filter" role="group" aria-label="Filter videos by topic" data-filter>
 				<button type="button" aria-pressed="true" data-cat="all">All</button>
 				{used.map((c) => <button type="button" aria-pressed="false" data-cat={c.id}>{c.label}</button>)}
 			</div>
-		</header>
+		</div>
 		<div class="kn-vgrid" data-vgrid>
 			{videos.map((v) => <VideoCard video={v} />)}
 		</div>

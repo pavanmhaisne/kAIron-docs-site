@@ -52,13 +52,12 @@ const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`;
 							? <ul class="kn-tp__list">{c.articles.map((a) => (
 								<li data-tp-item data-text={`${a.title} ${a.description ?? ''}`.toLowerCase()}>
 									<a href={`/${a.id}/`}>
-										<svg class="kn-tp__wm" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" set:html={c.icon} />
 										<span class="kn-tp__title">{a.title}</span>
 										{a.description && <span class="kn-tp__desc">{a.description}</span>}
 										<span class="kn-tp__foot">
 											{videoFor.has(a.id)
 												? <span class="kn-tp__video"><svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>{videoFor.get(a.id)! > 1 ? `${videoFor.get(a.id)} videos` : 'Video'}</span>
-												: <span class="kn-tp__video kn-tp__video--none">Guide</span>}
+												: <span></span>}
 											<span class="kn-tp__go" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>
 										</span>
 									</a>

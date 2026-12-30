@@ -8,6 +8,7 @@ import HeroBackdrop from '../components/HeroBackdrop.astro';
 import HeroChat from '../components/HeroChat.astro';
 import { articlesByCategory } from '../lib/articles';
 import { firstBotPath, flowExamples } from '../data/site';
+import { videos } from '../data/videos';
 const cats = await articlesByCategory();
 const slugs = firstBotPath.map((s) => s.slug);
 ---
@@ -57,8 +58,8 @@ const slugs = firstBotPath.map((s) => s.slug);
 				<h2 id="kn-topics-h">Explore kAIron topics</h2>
 				<a href="/topics/">Browse all topics</a>
 			</div>
-			<div class="kn-grid">
-				{cats.map((c) => <TopicCard {...c} />)}
+			<div class="kn-tc-grid">
+				{cats.map((c) => <TopicCard {...c} videoCount={videos.filter((v) => v.category === c.id).length} />)}
 			</div>
 		</section>
 	</div>

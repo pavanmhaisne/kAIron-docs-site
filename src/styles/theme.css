@@ -914,186 +914,8 @@ h3 {
 .kn-section-head a {
 	font-weight: 600;
 }
-.kn-grid {
-	display: grid;
-	grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
-	gap: var(--kn-space-5);
-}
 
-/* topic card: gradient art panel on top, text and link rows below */
-.kn-card {
-	--c1: #e35139;
-	--c2: #ff9d4d;
-	display: flex;
-	flex-direction: column;
-	gap: var(--kn-space-4);
-}
-.kn-card[data-cat='getting-started'] { --c1: #e8472f; --c2: #ffb36b; }
-.kn-card[data-cat='conversation-design'] { --c1: #c43d7a; --c2: #ff8f70; }
-.kn-card[data-cat='actions'] { --c1: #f0701f; --c2: #ffc65a; }
-.kn-card[data-cat='knowledge-and-ai'] { --c1: #7a4fd6; --c2: #ff8aa0; }
-.kn-card[data-cat='test-and-train'] { --c1: #d9382f; --c2: #f59a3d; }
-.kn-card[data-cat='monitor'] { --c1: #2f6fd9; --c2: #5fd0d6; }
-.kn-card[data-cat='channels-and-deployment'] { --c1: #1f8f86; --c2: #9be0a0; }
-.kn-card[data-cat='troubleshooting'] { --c1: #b8332a; --c2: #ffa07a; }
-.kn-card[data-cat='release-notes'] { --c1: #596077; --c2: #a9b2c6; }
-.kn-card__art {
-	position: relative;
-	display: grid;
-	place-items: center;
-	aspect-ratio: 16 / 8.5;
-	overflow: hidden;
-	border-radius: var(--kn-radius-l);
-	color: #fff;
-	background:
-		radial-gradient(120% 120% at 15% 0%, var(--c2), transparent 60%),
-		radial-gradient(110% 110% at 100% 100%, var(--c1), transparent 65%),
-		linear-gradient(135deg, var(--c1), var(--c2));
-	isolation: isolate;
-}
-:root[data-theme='dark'] .kn-card__art {
-	box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.08);
-	filter: saturate(0.92) brightness(0.92);
-}
 /* film grain */
-.kn-card__art::after {
-	content: '';
-	position: absolute;
-	inset: 0;
-	z-index: -1;
-	opacity: 0.22;
-	mix-blend-mode: soft-light;
-	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-.kn-card__rings {
-	position: absolute;
-	inset: 0;
-	width: 100%;
-	height: 100%;
-	opacity: 0.28;
-	transform-origin: 50% 50%;
-	transition: transform 600ms var(--kn-ease), opacity var(--kn-base) var(--kn-ease);
-}
-.kn-card__mark {
-	display: grid;
-	place-items: center;
-	width: 5.25rem;
-	height: 5.25rem;
-	border-radius: 50%;
-	background: rgb(255 255 255 / 0.18);
-	border: 1px solid rgb(255 255 255 / 0.35);
-	backdrop-filter: blur(6px);
-	box-shadow: 0 10px 30px -10px rgb(0 0 0 / 0.35);
-	transition: transform var(--kn-slow) var(--kn-ease);
-}
-.kn-card__badge {
-	position: absolute;
-	top: 0.8rem;
-	left: 0.8rem;
-	padding: 0.15rem 0.7rem;
-	border-radius: 999px;
-	background: rgb(255 255 255 / 0.22);
-	border: 1px solid rgb(255 255 255 / 0.3);
-	backdrop-filter: blur(6px);
-	font-size: 0.9rem;
-	font-weight: 600;
-	color: #fff;
-}
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-	.kn-card:hover .kn-card__rings {
-		transform: scale(1.12);
-		opacity: 0.4;
-	}
-	.kn-card:hover .kn-card__mark {
-		transform: scale(1.06);
-	}
-}
-.kn-card__body {
-	display: flex;
-	flex: 1;
-	flex-direction: column;
-	gap: var(--kn-space-3);
-	padding-inline: 0.15rem;
-}
-.kn-card h3 {
-	margin: 0;
-	font-size: 1.4rem;
-	line-height: 1.2;
-}
-.kn-card h3 a {
-	color: var(--sl-color-white);
-	text-decoration: none;
-}
-.kn-card h3 a:hover {
-	color: var(--sl-color-accent);
-}
-.kn-card__blurb {
-	margin: 0;
-	font-size: 1.0625rem;
-	line-height: 1.55;
-	color: var(--sl-color-gray-2);
-}
-.kn-card__list {
-	margin: var(--kn-space-2) 0 0;
-	padding: 0;
-	list-style: none;
-}
-.kn-card__list li {
-	margin: 0;
-	border-top: 1px solid var(--sl-color-hairline);
-}
-.kn-card__list a {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: var(--kn-space-3);
-	padding: 0.7rem 0.1rem;
-	color: var(--sl-color-gray-1);
-	font-size: 1.0625rem;
-	line-height: 1.4;
-	text-decoration: none;
-	transition: color var(--kn-fast) var(--kn-ease);
-}
-.kn-card__list svg {
-	flex: none;
-	color: var(--sl-color-gray-4);
-	transition: transform var(--kn-base) var(--kn-ease), color var(--kn-fast) var(--kn-ease);
-}
-.kn-card__list a:hover,
-.kn-card__list a:focus-visible {
-	color: var(--sl-color-accent);
-}
-.kn-card__list a:hover svg,
-.kn-card__list a:focus-visible svg {
-	color: var(--sl-color-accent);
-	transform: translateX(3px);
-}
-.kn-card__all {
-	align-self: flex-start;
-	margin-top: auto;
-	padding: 0.45rem 1.1rem;
-	border: 1px solid var(--sl-color-hairline);
-	border-radius: 999px;
-	background: var(--kn-surface);
-	color: var(--sl-color-white);
-	font-size: 1rem;
-	font-weight: 600;
-	text-decoration: none;
-	transition: border-color var(--kn-fast) var(--kn-ease), color var(--kn-fast) var(--kn-ease), background-color var(--kn-fast) var(--kn-ease);
-}
-.kn-card__all:hover {
-	border-color: var(--sl-color-accent);
-	color: var(--sl-color-accent);
-}
-.kn-card[data-empty] .kn-card__art {
-	filter: grayscale(0.6) opacity(0.8);
-}
-.kn-card[data-empty] h3 a {
-	color: var(--sl-color-gray-2);
-}
-.kn-grid {
-	gap: var(--kn-space-6) var(--kn-space-5);
-}
 
 /* topics and videos pages */
 .kn-topics h1 {
@@ -1184,7 +1006,6 @@ h3 {
 }
 
 /* Starlight adds margin between siblings inside content; reset it for our grids and lists. */
-.kn-grid > *,
 .kn-path__list > li,
 .kn-videos > li,
 .kn-related__grid > li,
@@ -1732,11 +1553,6 @@ h3 {
 }
 
 /* hover motion only for real pointers */
-@media (hover: none) {
-	.kn-card:hover {
-		box-shadow: none;
-	}
-}
 
 .kn-filter > *,
 .kn-vgrid > *,
@@ -1906,60 +1722,6 @@ h3 {
 		mask-image: none;
 	}
 }
-
-/* card text hierarchy: heading and description read as the card's own, the list reads as links */
-.kn-card h3 {
-	font-family: var(--sl-font-display, 'Bricolage Grotesque Variable', var(--sl-font));
-	font-size: 1.75rem;
-	font-weight: 700;
-	letter-spacing: -0.02em;
-	line-height: 1.15;
-}
-.kn-card__blurb {
-	font-size: 1rem;
-	line-height: 1.55;
-	color: var(--sl-color-gray-3);
-	max-width: 32ch;
-}
-.kn-card__list {
-	margin: var(--kn-space-2) 0 0;
-	padding: 0.35rem;
-	border: 1px solid var(--sl-color-hairline);
-	border-radius: var(--kn-radius-m);
-	background: var(--kn-tint);
-}
-.kn-card__list li {
-	border-top: 0;
-}
-.kn-card__list a {
-	justify-content: flex-start;
-	gap: 0.65rem;
-	padding: 0.55rem 0.65rem;
-	border-radius: var(--kn-radius-s);
-	font-size: 1rem;
-	font-weight: 500;
-	color: var(--sl-color-gray-1);
-	transition: color var(--kn-fast) var(--kn-ease), background-color var(--kn-fast) var(--kn-ease);
-}
-.kn-card__list a span {
-	flex: 1;
-}
-.kn-card__doc {
-	flex: none;
-	color: var(--sl-color-accent-high);
-}
-:root[data-theme='light'] .kn-card__doc {
-	color: var(--sl-color-accent);
-}
-.kn-card__list a:hover,
-.kn-card__list a:focus-visible {
-	background: var(--kn-surface);
-	color: var(--sl-color-white);
-}
-.kn-card__list svg:last-child {
-	margin-left: auto;
-}
-
 
 /* =====================================================================
    Flow demo v2: a dark stage. The message is carried down a wire; each
@@ -2312,29 +2074,6 @@ h3 {
 	margin: 0;
 }
 
-/* topic card outline */
-.kn-card {
-	padding: 0.7rem 0.7rem var(--kn-space-5);
-	border: 1px solid var(--sl-color-gray-5);
-	border-radius: calc(var(--kn-radius-l) + 0.35rem);
-	background: var(--kn-surface);
-	transition: border-color var(--kn-base) var(--kn-ease), box-shadow var(--kn-base) var(--kn-ease);
-}
-.kn-card__body {
-	padding-inline: 0.6rem;
-}
-.kn-card:hover,
-.kn-card:focus-within {
-	border-color: var(--sl-color-accent);
-	box-shadow: 0 16px 36px -22px color-mix(in srgb, var(--sl-color-accent) 55%, transparent);
-}
-@media (hover: none) {
-	.kn-card:hover {
-		border-color: var(--sl-color-gray-5);
-		box-shadow: none;
-	}
-}
-
 /* =====================================================================
    Home ambient background (HomeFx)
    ===================================================================== */
@@ -2403,51 +2142,6 @@ h3 {
 /* =====================================================================
    Topic card headers: minimal, single accent on a quiet surface
    ===================================================================== */
-.kn-card__art,
-:root[data-theme='dark'] .kn-card__art {
-	aspect-ratio: 16 / 6;
-	color: var(--sl-color-accent);
-	filter: none;
-	border-radius: var(--kn-radius-m);
-	box-shadow: none;
-	border: 1px solid var(--sl-color-hairline);
-	background:
-		radial-gradient(60% 140% at 50% 120%, var(--kn-glow), transparent 70%),
-		var(--kn-tint);
-}
-.kn-card__art::after,
-.kn-card__rings { display: none; }
-.kn-card__mark {
-	width: 3.5rem;
-	height: 3.5rem;
-	color: var(--sl-color-accent);
-	background: var(--kn-surface);
-	border: 1px solid var(--sl-color-hairline);
-	box-shadow: none;
-	backdrop-filter: none;
-}
-.kn-card__mark svg { width: 26px; height: 26px; }
-.kn-card__badge {
-	top: 0.65rem;
-	left: 0.65rem;
-	padding: 0.05rem 0.6rem;
-	font-size: 0.8rem;
-	font-weight: 500;
-	color: var(--sl-color-gray-3);
-	background: transparent;
-	border: 1px solid var(--sl-color-hairline);
-	backdrop-filter: none;
-}
-.kn-card:hover,
-.kn-card:focus-within {
-	border-color: var(--sl-color-gray-4);
-	box-shadow: none;
-}
-.kn-card:hover .kn-card__mark,
-.kn-card:focus-within .kn-card__mark {
-	border-color: var(--sl-color-accent);
-}
-.kn-card[data-empty] .kn-card__art { filter: none; opacity: 0.6; }
 
 /* One accent for these pages, the same coral as the Home cards and the Videos page. */
 .kn-tp, .kn-lp { --c1: var(--sl-color-accent); --c2: var(--sl-color-accent); }
@@ -2778,3 +2472,32 @@ kn-theme-select[data-theme='auto'] .kn-theme__ico[data-for='auto'] { display: in
 .kn-theme__menu [aria-checked='true'] .kn-theme__tick { opacity: 1; }
 .kn-theme__menu [aria-checked='true'] .kn-theme__mico { background: var(--sl-color-accent-low); border-color: transparent; color: var(--sl-color-accent-high); }
 @media (max-width: 40rem) { .kn-theme__label { display: none; } .kn-theme__btn { padding: 0 0.75rem; } }
+
+/* =====================================================================
+   Home: compact topic cards
+   ===================================================================== */
+.kn-tc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 15.5rem), 1fr)); gap: var(--kn-space-4); }
+.kn-tc-grid > * { margin-top: 0; }
+.kn-tc {
+	position: relative; display: flex; flex-direction: column; gap: 0.45rem; min-height: 15rem;
+	padding: 1.25rem 1.35rem 1.1rem; border-radius: var(--kn-radius-l); overflow: hidden; isolation: isolate; text-decoration: none;
+	border: 1px solid var(--sl-color-hairline); background: var(--kn-surface);
+	background-image: radial-gradient(18rem 8rem at 0% 0%, var(--kn-glow), transparent 70%);
+	transition: border-color var(--kn-base) var(--kn-ease), transform var(--kn-base) var(--kn-ease), box-shadow var(--kn-base) var(--kn-ease);
+}
+.kn-tc:hover { border-color: var(--sl-color-accent); transform: translateY(-3px); box-shadow: 0 18px 36px -20px var(--sl-color-accent); }
+.kn-tc:focus-visible { outline: 3px solid var(--sl-color-accent); outline-offset: 2px; }
+.kn-tc .kn-tc__wm { position: absolute; z-index: -1; right: -1.4rem; bottom: -1.8rem; width: 9rem; height: 9rem; color: var(--sl-color-accent); opacity: 0.07; transition: opacity var(--kn-base) var(--kn-ease), transform var(--kn-slow) var(--kn-ease); }
+.kn-tc:hover .kn-tc__wm { opacity: 0.12; transform: rotate(-6deg) scale(1.05); }
+.kn-tc__top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.5rem; }
+.kn-tc__ico { display: grid; place-items: center; width: 3.1rem; height: 3.1rem; border-radius: 14px; background: var(--sl-color-accent-low); color: var(--sl-color-accent-high); }
+.kn-tc__go {
+	display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 50%;
+	border: 1px solid var(--sl-color-hairline); background: var(--kn-surface); color: var(--sl-color-gray-2);
+	transition: background-color var(--kn-base) var(--kn-ease), color var(--kn-base) var(--kn-ease), border-color var(--kn-base) var(--kn-ease), transform var(--kn-base) var(--kn-ease);
+}
+.kn-tc:hover .kn-tc__go { background: var(--sl-color-accent); border-color: var(--sl-color-accent); color: var(--kn-on-accent); transform: translateX(2px); }
+.kn-tc .kn-tc__title { font-family: var(--kn-font-display); font-size: 1.45rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.015em; color: var(--sl-color-white); text-wrap: balance; }
+.kn-tc .kn-tc__blurb { font-size: 0.95rem; line-height: 1.5; color: var(--sl-color-gray-3); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.kn-tc .kn-tc__foot { margin-top: auto; padding-top: 0.8rem; border-top: 1px dashed var(--sl-color-hairline); font-size: 0.9rem; font-weight: 600; color: var(--sl-color-accent); }
+@media (max-width: 40rem) { .kn-tc { min-height: 0; } .kn-tc .kn-tc__title { font-size: 1.3rem; } }

@@ -1,8 +1,9 @@
-// @ts-check
+	// @ts-check
 import { defineConfig } from 'astro/config';
 import starlight from '@astrojs/starlight';
 
 export default defineConfig({
+	site: 'https://kairondocs.vercel.app',
 	// Old section URL, before Monitor was split from Test and train.
 	redirects: {
 		'/test-train-monitor/action-logs': '/monitor/action-logs/',

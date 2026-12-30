@@ -1,0 +1,37 @@
+---
+interface Props {
+	id: string;
+	label: string;
+	blurb: string;
+	icon: string;
+	articles: { id: string; title: string }[];
+}
+const { id, label, blurb, icon, articles } = Astro.props;
+const VISIBLE = 4;
+const shown = articles.slice(0, VISIBLE);
+---
+<article class="kn-card" data-cat={id} data-reveal data-empty={articles.length === 0 ? '' : undefined}>
+	<a class="kn-card__art" href={`/topics/#${id}`} tabindex="-1" aria-hidden="true">
+		<svg class="kn-card__rings" viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width="1">
+			<circle cx="200" cy="100" r="40" /><circle cx="200" cy="100" r="75" /><circle cx="200" cy="100" r="115" /><circle cx="200" cy="100" r="160" /><circle cx="200" cy="100" r="210" />
+		</svg>
+		<span class="kn-card__badge">{articles.length === 0 ? 'Coming soon' : `${articles.length} ${articles.length === 1 ? 'article' : 'articles'}`}</span>
+		<span class="kn-card__mark">
+			<svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" set:html={icon} />
+		</span>
+	</a>
+	<div class="kn-card__body">
+		<h3><a href={`/topics/#${id}`}>{label}</a></h3>
+		<p class="kn-card__blurb">{blurb}</p>
+		{articles.length > 0 && (
+			<ul class="kn-card__list">
+				{shown.map((a) => (
+					<li><a href={`/${a.id}/`}><svg class="kn-card__doc" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h7l4 4v14H7z" /><path d="M14 3v4h4M10 12h5M10 16h5" /></svg><span>{a.title}</span><svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h10M9 4l4 4-4 4" /></svg></a></li>
+				))}
+			</ul>
+		)}
+		{articles.length > 0 && (
+			<a class="kn-card__all" href={`/topics/#${id}`}>Browse all {articles.length} {articles.length === 1 ? 'article' : 'articles'}</a>
+		)}
+	</div>
+</article>

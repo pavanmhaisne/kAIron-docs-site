@@ -1,0 +1,75 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import LandingNav from '../components/LandingNav.astro';
+import TopicCard from '../components/TopicCard.astro';
+import FlowDemo from '../components/FlowDemo.astro';
+import HomeFx from '../components/HomeFx.astro';
+import HeroBackdrop from '../components/HeroBackdrop.astro';
+import HeroChat from '../components/HeroChat.astro';
+import { articlesByCategory } from '../lib/articles';
+import { firstBotPath, flowExamples } from '../data/site';
+const cats = await articlesByCategory();
+const slugs = firstBotPath.map((s) => s.slug);
+---
+<StarlightPage frontmatter={{ title: 'kAIron Docs', description: 'Learn kAIron and build your first chatbot.', template: 'splash', pagefind: false }}>
+	<div class="kn-home">
+		<HomeFx />
+		<LandingNav />
+		<section class="kn-hero" aria-labelledby="kn-hero-h">
+			<HeroBackdrop />
+			<div class="kn-hero__text">
+			<h1 id="kn-hero-h">How can we help you with kAIron?</h1>
+			<p class="kn-hero__lede">Step-by-step guides with screenshots for every screen. Build your first bot, then add actions, data and channels.</p>
+			<button type="button" class="kn-hero__search" data-open-search>
+				<svg aria-hidden="true" width="22" height="22" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="9" r="6"/><path d="m14 14 4 4"/></svg>
+				<span>Search the docs</span>
+				<kbd>Ctrl K</kbd>
+			</button>
+			<p class="kn-hero__popular">
+				<span>Popular:</span>
+				<a href="/getting-started/create-your-first-bot/">Create your first bot</a>
+				<a href="/getting-started/add-an-intent/">Add an intent</a>
+				<a href="/actions/api-action/">Add an API action</a>
+			</p>
+			</div>
+			<HeroChat />
+		</section>
+
+		<section class="kn-demo" aria-labelledby="kn-demo-h" data-reveal>
+			<h2 id="kn-demo-h">See how a message becomes a reply</h2>
+			<p class="kn-demo__lede">Pick a message. kAIron finds the intent, runs the action and sends the reply. These are real replies from a kAIron test bot.</p>
+			<FlowDemo examples={flowExamples} label="Example conversations from a test bot" />
+		</section>
+
+		<section class="kn-path" aria-labelledby="kn-path-h" data-reveal data-path={JSON.stringify(slugs)}>
+			<div class="kn-path__head">
+				<h2 id="kn-path-h">Build your first bot</h2>
+				<span class="kn-path__count" data-count>0 of {slugs.length} done</span>
+			</div>
+			<span class="kn-progress__bar" role="progressbar" aria-label="First bot progress" aria-valuemin="0" aria-valuemax={slugs.length} aria-valuenow="0"><i data-fill></i></span>
+			<ol class="kn-path__list">
+				{firstBotPath.map((s) => <li><a class="kn-path__step" data-step={s.slug} href={`/${s.slug}/`}>{s.label}</a></li>)}
+			</ol>
+		</section>
+
+		<section aria-labelledby="kn-topics-h">
+			<div class="kn-section-head">
+				<h2 id="kn-topics-h">Explore kAIron topics</h2>
+				<a href="/topics/">Browse all topics</a>
+			</div>
+			<div class="kn-grid">
+				{cats.map((c) => <TopicCard {...c} />)}
+			</div>
+		</section>
+	</div>
+</StarlightPage>
+
+<script>
+	import { updateProgress } from '../scripts/progress';
+	updateProgress();
+	const mac = /Mac|iPhone|iPad/.test(navigator.platform);
+	document.querySelector('[data-open-search]')?.addEventListener('click', () => {
+		window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: !mac, metaKey: mac, bubbles: true }));
+	});
+	if (mac) document.querySelector('.kn-hero__search kbd')!.textContent = '⌘ K';
+</script>

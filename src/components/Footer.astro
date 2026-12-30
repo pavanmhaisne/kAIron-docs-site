@@ -28,6 +28,35 @@ const { prev, next } = pagination;
 	{next ? <a class="kn-pager__next" href={next.href} rel="next"><span class="kn-pager__dir">Next</span><span class="kn-pager__title">{next.label}</span></a> : <span />}
 </nav>}
 
+<footer class="kn-sitefoot">
+	<div class="kn-sitefoot__brand">
+		<p class="kn-sitefoot__name">k<b>AI</b>ron Docs</p>
+		<p>Guides and videos for building chatbots with kAIron.</p>
+	</div>
+	<nav aria-label="Learn">
+		<p class="kn-sitefoot__h">Learn</p>
+		<ul>
+			<li><a href="/learn/">Start learning</a></li>
+			<li><a href="/videos/">Videos</a></li>
+			<li><a href="/topics/">All topics</a></li>
+			<li><a href="/getting-started/glossary/">Glossary</a></li>
+		</ul>
+	</nav>
+	<nav aria-label="Help">
+		<p class="kn-sitefoot__h">Get help</p>
+		<ul>
+			<li><a href="/topics/#troubleshooting">Troubleshooting</a></li>
+			<li><a href="/topics/#monitor">Logs and chat history</a></li>
+		</ul>
+	</nav>
+	<nav aria-label="Product">
+		<p class="kn-sitefoot__h">kAIron</p>
+		<ul>
+			<li><a href="https://app.kairon.com" rel="noopener">Open kAIron</a></li>
+		</ul>
+	</nav>
+</footer>
+
 <div class="kn-toast" role="status" aria-live="polite" hidden></div>
 
 <script>

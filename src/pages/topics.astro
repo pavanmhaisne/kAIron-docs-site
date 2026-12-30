@@ -11,7 +11,7 @@ for (const v of videos) videoFor.set(v.article, (videoFor.get(v.article) ?? 0) +
 const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? '' : 's'}`;
 ---
 <StarlightPage frontmatter={{ title: 'All topics', description: 'Every kAIron article, grouped by topic.', template: 'splash' }}>
-	<div class="kn-home kn-topics kn-tp">
+	<div id="_top" class="kn-home kn-topics kn-tp">
 		<LandingNav />
 
 		<header class="kn-tp__head">

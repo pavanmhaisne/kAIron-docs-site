@@ -19,7 +19,7 @@ const fixes = cats.find((c) => c.id === 'troubleshooting')!.articles;
 const featured = ['build-your-first-bot', 'add-an-intent', 'action-logs'].map((id) => videos.find((v) => v.id === id)!);
 ---
 <StarlightPage frontmatter={{ title: 'kAIron Docs', description: 'Learn kAIron and build your first chatbot.', template: 'splash', pagefind: false }}>
-	<div class="kn-home">
+	<div id="_top" class="kn-home">
 		<PageAurora />
 		<LandingNav />
 		<section class="kn-hero" aria-labelledby="kn-hero-h">
@@ -123,7 +123,8 @@ const featured = ['build-your-first-bot', 'add-an-intent', 'action-logs'].map((i
 	}));
 	const mac = /Mac|iPhone|iPad/.test(navigator.platform);
 	document.querySelector('[data-open-search]')?.addEventListener('click', () => {
-		window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: !mac, metaKey: mac, bubbles: true }));
+		// Starlight closes its dialog on the next window click that lands outside it, so open it after this click has finished.
+		setTimeout(() => window.dispatchEvent(new KeyboardEvent('keydown', { key: 'k', ctrlKey: !mac, metaKey: mac, bubbles: true })), 0);
 	});
 	if (mac) document.querySelector('.kn-hero__search kbd')!.textContent = '⌘ K';
 </script>

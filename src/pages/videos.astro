@@ -7,7 +7,7 @@ import { categories } from '../data/site';
 const used = categories.filter((c) => videos.some((v) => v.category === c.id));
 ---
 <StarlightPage frontmatter={{ title: 'Videos', description: 'Short screen recordings that go with the guides.', template: 'splash' }}>
-	<div class="kn-home kn-topics">
+	<div id="_top" class="kn-home kn-topics">
 		<LandingNav />
 		<header class="kn-videos-head">
 			<h1>Videos</h1>

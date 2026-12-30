@@ -761,6 +761,7 @@ h3 {
 /* ---------- landing pages (home, topics, videos) ---------- */
 .kn-home {
 	display: grid;
+	grid-template-columns: minmax(0, 1fr);
 	gap: var(--kn-space-7);
 	max-width: 72rem;
 	margin-inline: auto;
@@ -980,6 +981,8 @@ h3 {
 	white-space: nowrap;
 }
 .kn-chips {
+	min-width: 0;
+	max-width: 100%;
 	display: flex;
 	gap: var(--kn-space-2);
 	overflow-x: auto;
@@ -2134,7 +2137,7 @@ mobile-starlight-toc a[aria-current='true'] { color: var(--sl-color-blue); }
 @media (max-width: 40rem) { .kn-vfilter { overflow: hidden; } .kn-vfilter .kn-filter { overflow-x: auto; } }
 
 /* Home: common tasks and troubleshooting entry */
-.kn-ct { display: grid; gap: 0 var(--kn-space-6); grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); margin: 0; padding: 0; list-style: none; }
+.kn-ct { display: grid; gap: 0 var(--kn-space-6); grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); margin: 0; padding: 0; list-style: none; }
 .kn-ct li { margin: 0; border-top: 1px solid var(--sl-color-hairline); }
 .kn-ct a { display: flex; flex-direction: column; gap: 0.2rem; padding: 1rem 0; text-decoration: none; }
 .kn-ct__title { font-family: var(--kn-font-display); font-size: 1.15rem; font-weight: 650; color: var(--sl-color-white); }

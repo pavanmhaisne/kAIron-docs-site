@@ -1443,7 +1443,7 @@ h3 {
 	display: grid;
 	place-items: center;
 	border: 0;
-	background: linear-gradient(to top, rgb(0 0 0 / 0.35), transparent 55%);
+	background: none;
 	cursor: pointer;
 }
 .kn-vcard__icon {

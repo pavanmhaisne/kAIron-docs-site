@@ -37,7 +37,7 @@ The walkthrough creates a new bot, opens the **Database Actions** list under **C
 
    The left menu is collapsed to icons. Select the **Create** icon (the pencil) to expand it, then select **Components**.
 
-   <Shot src={s02aMenuExpanded} alt="The left menu expanded after selecting the Create icon" caption="The left menu expanded after selecting the Create icon. Components is listed under Create." />
+   <Shot src={s02aMenuExpanded} alt="The left menu expanded after selecting the Create icon" caption="The left menu expanded after selecting the Create icon. Components is listed under Create. Select Components (1)." markers={[{ n: 1, x: 8, y: 28 }]} />
 
    <Shot src={s02bComponentsPage} alt="The Components page" caption="The Components page. The tabs Intents, Utterances, Actions and Slots are at the top." />
 
@@ -47,7 +47,7 @@ The walkthrough creates a new bot, opens the **Database Actions** list under **C
 
    <Shot src={s03aActionsTab} alt="The Actions tab lists every action type" caption="The Actions tab lists every action type. API Actions is open by default." />
 
-   <Shot src={s03bGroupSelected} alt="Database Actions is selected in the list" caption="Database Actions is selected in the list. It has an Add New button." />
+   <Shot src={s03bGroupSelected} alt="Database Actions is selected in the list" caption="Database Actions is selected in the list. It has an Add New button. Select Database Actions (2)." markers={[{ n: 2, x: 14, y: 51 }]} />
 
 3. **Fill in the form.**
 
@@ -55,7 +55,7 @@ The walkthrough creates a new bot, opens the **Database Actions** list under **C
 
    Open the **Faq Table** list. Only FAQ tables of the type **Payload** are shown.
 
-   <Shot src={s04aFaqTableListEmpty} alt="The Faq Table list is empty on a new bot, because no Payload FAQ table exists yet." caption="The Faq Table list is empty on a new bot, because no Payload FAQ table exists yet." />
+   <Shot src={s04aFaqTableListEmpty} alt="The Faq Table list is empty on a new bot, because no Payload FAQ table exists yet." caption="The Faq Table list is empty on a new bot, because no Payload FAQ table exists yet. Type a name in Name (3)." markers={[{ n: 3, x: 35, y: 49 }]} />
 
    Type the text the bot sends in **Response Text**, for example `Here is what I found.`
 
@@ -65,13 +65,13 @@ The walkthrough creates a new bot, opens the **Database Actions** list under **C
 
    Select **Save**. Kairon shows the red message **Payload cannot be empty** and does not save the action. The form also needs a table in **Faq Table**, so create a Payload FAQ table in the Knowledge Vault first, then come back to this form.
 
-   <Shot src={s05aButtonDisabled} alt="After Save, a red message at the top says Payload cannot be empty" caption="After Save, a red message at the top says Payload cannot be empty. The action is not saved." />
+   <Shot src={s05aButtonDisabled} alt="After Save, a red message at the top says Payload cannot be empty" caption="After Save, a red message at the top says Payload cannot be empty. The action is not saved. Select Save (4)." markers={[{ n: 4, x: 35, y: 90 }]} />
 
 5. **Look for a Payload FAQ table in the Knowledge Vault.**
 
    The form needs a Payload FAQ table, and those are created in the **Knowledge Vault**. Select the **Create** icon to expand the left menu, then select **Knowledge Vault**.
 
-   <Shot src={s06aKnowledgeVault} alt="The Knowledge Vault page" caption="The Knowledge Vault page. It has two tabs: RASA Q&A and LLM CONTENT STORAGE." />
+   <Shot src={s06aKnowledgeVault} alt="The Knowledge Vault page" caption="The Knowledge Vault page. It has two tabs: RASA Q&A and LLM CONTENT STORAGE. Open the LLM CONTENT STORAGE tab (5)." markers={[{ n: 5, x: 34, y: 16 }]} />
 
    Select the **LLM CONTENT STORAGE** tab. The **Add FAQ Table** button at the top right creates a FAQ table.
 

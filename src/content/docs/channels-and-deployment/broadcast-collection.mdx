@@ -31,19 +31,19 @@ In the **Recipients** step of a broadcast, you can switch from typing phone numb
 
    A collection broadcast takes its recipients from a custom collection. Open **Create** > **Custom Collection** and make sure the collection with the phone numbers exists. The article [Upload a collection](/knowledge-and-ai/upload-a-collection/) shows how to create one.
 
-   <Shot src={s02aCollection} alt="The Custom Collection page with the collection docs_collection and its records" caption="The Custom Collection page with the collection docs_collection and its records. A collection broadcast picks the column with the phone numbers from such a collection." />
+   <Shot src={s02aCollection} alt="The Custom Collection page with the collection docs_collection and its records" caption="The Custom Collection page with the collection docs_collection and its records. A collection broadcast picks the column with the phone numbers from such a collection. Select docs_collection (1)." markers={[{ n: 1, x: 13, y: 32.5 }]} />
 
 2. **Start the notification.**
 
    Open **Create** > **Broadcast** and select **Create Notification**. Type the name `docs_collection_broadcast` and open the **Channel Type** list.
 
-   <Shot src={s03aChannelList} alt="The Channel Type list shows No Whatsapp Integrations Found" caption="The Channel Type list shows No Whatsapp Integrations Found. Without a WhatsApp integration the form cannot go on to the recipients step, where the collection is chosen." />
+   <Shot src={s03aChannelList} alt="The Channel Type list shows No Whatsapp Integrations Found" caption="The Channel Type list shows No Whatsapp Integrations Found. Without a WhatsApp integration the form cannot go on to the recipients step, where the collection is chosen. Open Channel Type (2)." markers={[{ n: 2, x: 80, y: 57 }]} />
 
 3. **Connect WhatsApp first.**
 
    A broadcast needs a WhatsApp integration. It is set up in the left menu under **Deploy**, then **Integrations**. Find the **WhatsApp** card in the list of channels and select **Configure Channel**.
 
-   <Shot src={s04aIntegrationsPage} alt="The Integrations page lists the channels you can connect, such as MS Teams, Slack, Telegram, WhatsApp and Line" caption="The Integrations page lists the channels you can connect, such as MS Teams, Slack, Telegram, WhatsApp and Line. Each has a toggle and a Configure Channel button." />
+   <Shot src={s04aIntegrationsPage} alt="The Integrations page lists the channels you can connect, such as MS Teams, Slack, Telegram, WhatsApp and Line" caption="The Integrations page lists the channels you can connect, such as MS Teams, Slack, Telegram, WhatsApp and Line. Each has a toggle and a Configure Channel button. Select Integrations (3)." markers={[{ n: 3, x: 9, y: 52.5 }]} />
 
    The **Configure WhatsApp** form asks for four values from your own WhatsApp Business account: **App Secret**, **Access Token**, **Verify Token** and **Phone Number Id**. This guide does not enter them.
 

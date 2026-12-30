@@ -40,7 +40,7 @@ The walkthrough creates a new bot, opens the **Schedule Actions** list under **C
 
    The left menu is collapsed to icons. Select the **Create** icon (the pencil) to expand it, then select **Components**.
 
-   <Shot src={s02aMenuExpanded} alt="The left menu expanded after selecting the Create icon" caption="The left menu expanded after selecting the Create icon. Components is listed under Create." />
+   <Shot src={s02aMenuExpanded} alt="The left menu expanded after selecting the Create icon" caption="The left menu expanded after selecting the Create icon. Components is listed under Create. Select Components (1)." markers={[{ n: 1, x: 8, y: 28 }]} />
 
    <Shot src={s02bComponentsPage} alt="The Components page" caption="The Components page. The tabs Intents, Utterances, Actions and Slots are at the top." />
 
@@ -50,7 +50,7 @@ The walkthrough creates a new bot, opens the **Schedule Actions** list under **C
 
    <Shot src={s03aActionsTab} alt="The Actions tab lists every action type" caption="The Actions tab lists every action type. API Actions is open by default." />
 
-   <Shot src={s03bGroupSelected} alt="Schedule Actions is selected in the list" caption="Schedule Actions is selected in the list. It has an Add New button." />
+   <Shot src={s03bGroupSelected} alt="Schedule Actions is selected in the list" caption="Schedule Actions is selected in the list. It has an Add New button. Select Schedule Actions (2)." markers={[{ n: 2, x: 13, y: 75.5 }]} />
 
 3. **Fill in the form.**
 
@@ -58,17 +58,17 @@ The walkthrough creates a new bot, opens the **Schedule Actions** list under **C
 
    Open **Schedule Time Parameter Type** and choose **Value**. The other choice is **Slot**. A **Schedule Time Value** date and time field appears. Enter a date and time in the future.
 
-   <Shot src={s04aTimeTypeList} alt="The Schedule Time Parameter Type list has two choices: Value and Slot." caption="The Schedule Time Parameter Type list has two choices: Value and Slot." />
+   <Shot src={s04aTimeTypeList} alt="The Schedule Time Parameter Type list has two choices: Value and Slot." caption="The Schedule Time Parameter Type list has two choices: Value and Slot. Choose Value (3)." markers={[{ n: 3, x: 35, y: 59.5 }]} />
 
    Open **Schedule Action Type** and choose **Pyscript**. The other choice is **Flow**.
 
-   <Shot src={s04bActionTypeList} alt="The Schedule Action Type list has two choices: Pyscript and Flow." caption="The Schedule Action Type list has two choices: Pyscript and Flow." />
+   <Shot src={s04bActionTypeList} alt="The Schedule Action Type list has two choices: Pyscript and Flow." caption="The Schedule Action Type list has two choices: Pyscript and Flow. Choose Pyscript (3)." markers={[{ n: 3, x: 36, y: 76 }]} />
 
    The **Schedule Action** list holds callback actions, and a new bot has none, so the list is empty. Select the **+** icon under **Schedule Action** to create one without leaving this form.
 
-   <Shot src={s04cActionListEmpty} alt="The Schedule Action list is empty on a new bot" caption="The Schedule Action list is empty on a new bot. It lists callback actions. The + icon below the list creates one." />
+   <Shot src={s04cActionListEmpty} alt="The Schedule Action list is empty on a new bot" caption="The Schedule Action list is empty on a new bot. It lists callback actions. The + icon below the list creates one. Select the + icon (3)." markers={[{ n: 3, x: 58, y: 81.5 }]} />
 
-   <Shot src={s04dAddCallbackForm} alt="The Add Callback form opens" caption="The Add Callback form opens. It has a Name field and a Source Code editor." />
+   <Shot src={s04dAddCallbackForm} alt="The Add Callback form opens" caption="The Add Callback form opens. It has a Name field and a Source Code editor. Type the callback name (3)." markers={[{ n: 3, x: 40, y: 57.5 }]} />
 
    Type the name `hello_callback`, then click in the code editor and type one line of Python.
 
@@ -84,11 +84,11 @@ The walkthrough creates a new bot, opens the **Schedule Actions** list under **C
 
    Your earlier entries are still in the form. Open **Schedule Action** again and choose `hello_callback`.
 
-   <Shot src={s04gActionList} alt="The Schedule Action list now shows the callback hello_callback." caption="The Schedule Action list now shows the callback hello_callback." />
+   <Shot src={s04gActionList} alt="The Schedule Action list now shows the callback hello_callback." caption="The Schedule Action list now shows the callback hello_callback. Choose hello_callback (3)." markers={[{ n: 3, x: 58, y: 76 }]} />
 
    Scroll down and type the text the bot sends in **Response Text**, for example `Hello from the schedule.`
 
-   <Shot src={s04hFormFilled} alt="The form is complete: name, time, action type, the callback hello_callback and the response text." caption="The form is complete: name, time, action type, the callback hello_callback and the response text." />
+   <Shot src={s04hFormFilled} alt="The form is complete: name, time, action type, the callback hello_callback and the response text." caption="The form is complete: name, time, action type, the callback hello_callback and the response text. Select Save (4)." markers={[{ n: 4, x: 35, y: 85 }]} />
 
 4. **Save the action.**
 

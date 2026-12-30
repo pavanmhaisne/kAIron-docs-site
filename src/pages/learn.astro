@@ -27,11 +27,10 @@ const next = [
 <StarlightPage frontmatter={{ title: 'Learn kAIron', description: 'Build your first chatbot in five guided steps, then choose what to learn next.', template: 'splash' }}>
 	<div class="kn-home kn-lp" data-path={JSON.stringify(slugs)}>
 		<LandingNav />
-		<nav class="kn-crumbs" aria-label="Breadcrumb"><ol><li><a href="/">Home</a></li><li aria-current="page">Learn</li></ol></nav>
 
 		<header class="kn-lp__head">
 			<h1>Learn kAIron</h1>
-			<p class="kn-hero__lede">Build a working chatbot in five steps. Each step is one short guide with a video and screenshots. Your progress is saved in this browser.</p>
+			<p class="kn-hero__lede">Build a working chatbot in five steps. Each step is one short guide with a video and screenshots.</p>
 			<div class="kn-lp__progress">
 				<span class="kn-progress__bar" role="progressbar" aria-label="First bot progress" aria-valuemin="0" aria-valuemax={slugs.length} aria-valuenow="0"><i data-fill></i></span>
 				<span class="kn-path__count" data-count>0 of {slugs.length} done</span>

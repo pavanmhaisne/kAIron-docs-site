@@ -28,7 +28,7 @@ const { prev, next } = pagination;
 	{next ? <a class="kn-pager__next" href={next.href} rel="next"><span class="kn-pager__dir">Next</span><span class="kn-pager__title">{next.label}</span></a> : <span />}
 </nav>}
 
-<footer class="kn-sitefoot">
+<footer class="kn-sitefoot" data-foot={isLanding ? "" : undefined}>
 	<div class="kn-sitefoot__brand">
 		<p class="kn-sitefoot__name">k<b>AI</b>ron Docs</p>
 		<p>Guides and videos for building chatbots with kAIron.</p>
@@ -60,6 +60,17 @@ const { prev, next } = pagination;
 <div class="kn-toast" role="status" aria-live="polite" hidden></div>
 
 <script>
+	// Footer on the landing pages: the top line draws in and the columns settle once, when it scrolls into view.
+	const foot = document.querySelector<HTMLElement>('[data-foot]');
+	if (foot && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+		foot.classList.add('is-pre');
+		new IntersectionObserver((entries, io) => {
+			if (!entries.some((e) => e.isIntersecting)) return;
+			io.disconnect();
+			foot.classList.add('is-in');
+		}, { threshold: 0.25 }).observe(foot);
+	}
+
 	// "Was this helpful?" is UI only: no backend yet. Remember the answer per page on this device.
 	const box = document.querySelector<HTMLElement>('[data-helpful]');
 	if (box) {

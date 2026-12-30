@@ -3,6 +3,7 @@ import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import LandingNav from '../components/LandingNav.astro';
 import TopicCard from '../components/TopicCard.astro';
 import FlowDemo from '../components/FlowDemo.astro';
+import PageAurora from '../components/PageAurora.astro';
 import HeroBackdrop from '../components/HeroBackdrop.astro';
 import HeroChat from '../components/HeroChat.astro';
 import { articlesByCategory } from '../lib/articles';
@@ -15,10 +16,11 @@ const guideCount = cats.reduce((n, c) => n + c.articles.length, 0);
 const byId = new Map(cats.flatMap((c) => c.articles.map((a) => [a.id, a] as const)));
 const common = ['actions/api-action', 'conversation-design/slots', 'knowledge-and-ai/upload-a-collection', 'channels-and-deployment/deploy-the-chat-widget', 'monitor/chat-history', 'test-and-train/rate-bot-replies'].map((id) => byId.get(id)!);
 const fixes = cats.find((c) => c.id === 'troubleshooting')!.articles;
-const featured = ['build-your-first-bot', 'deploy', 'chat-history'].map((id) => videos.find((v) => v.id === id)!);
+const featured = ['build-your-first-bot', 'add-an-intent', 'action-logs'].map((id) => videos.find((v) => v.id === id)!);
 ---
 <StarlightPage frontmatter={{ title: 'kAIron Docs', description: 'Learn kAIron and build your first chatbot.', template: 'splash', pagefind: false }}>
 	<div class="kn-home">
+		<PageAurora />
 		<LandingNav />
 		<section class="kn-hero" aria-labelledby="kn-hero-h">
 			<HeroBackdrop />

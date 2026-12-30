@@ -23,8 +23,8 @@ export const firstBotPath = [
 export const navLinks = [
   { label: 'Home', href: '/' },
   { label: 'Learn', href: '/learn/' },
-  { label: 'Videos', href: '/videos/' },
   { label: 'Topics', href: '/topics/' },
+  { label: 'Videos', href: '/videos/' },
 ] as const;
 
 // Examples for the animated flow demo. Each is a real reply from a recorded test bot:

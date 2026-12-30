@@ -30,7 +30,7 @@ const first = examples[0];
 			<p class="kn-flow__title">How kAIron handles it</p>
 			<p class="kn-flow__status" data-status><i aria-hidden="true"></i><span>Reply sent</span></p>
 			<ol class="kn-flow__nodes" data-nodes>
-				<li class="kn-node kn-node--src"><span class="kn-node__dot" aria-hidden="true"></span><span class="kn-node__text"><span class="kn-node__type">User message</span><span class="kn-node__value">{first.ask}</span></span></li>
+				<li class="kn-node kn-node--src kn-node--lit"><span class="kn-node__dot" aria-hidden="true"></span><span class="kn-node__text"><span class="kn-node__type">User message</span><span class="kn-node__value">{first.ask}</span></span></li>
 				{first.nodes.map((n) => <li class="kn-node kn-node--lit"><i class="kn-node__pk" aria-hidden="true"></i><span class="kn-node__dot" aria-hidden="true"></span><span class="kn-node__text"><span class="kn-node__type">{n.type}</span><span class="kn-node__value">{n.value}</span></span></li>)}
 			</ol>
 		</div>
@@ -93,7 +93,7 @@ const first = examples[0];
 			const alive = () => id === run;
 			const ex = build(i);
 			if (reduce.matches) {
-				[...nodesEl.children].slice(1).forEach((n) => n.classList.add('kn-node--lit'));
+				[...nodesEl.children].forEach((n) => n.classList.add('kn-node--lit'));
 				chat.append(el('p', 'kn-bubble kn-bubble--user', ex.ask), el('p', 'kn-bubble kn-bubble--bot', ex.reply));
 				status.textContent = 'Reply sent';
 				stage.classList.add('is-done');
@@ -102,6 +102,7 @@ const first = examples[0];
 			status.textContent = 'Message received';
 			await wait(250);
 			if (!alive()) return;
+			nodesEl.children[0].classList.add('kn-node--lit');
 			chat.append(el('p', 'kn-bubble kn-bubble--user', ex.ask));
 			for (let k = 0; k < ex.nodes.length; k++) {
 				await wait(650);

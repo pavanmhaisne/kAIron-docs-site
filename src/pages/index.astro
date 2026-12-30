@@ -3,7 +3,6 @@ import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import LandingNav from '../components/LandingNav.astro';
 import TopicCard from '../components/TopicCard.astro';
 import FlowDemo from '../components/FlowDemo.astro';
-import HomeFx from '../components/HomeFx.astro';
 import HeroBackdrop from '../components/HeroBackdrop.astro';
 import HeroChat from '../components/HeroChat.astro';
 import { articlesByCategory } from '../lib/articles';
@@ -20,7 +19,6 @@ const featured = ['build-your-first-bot', 'deploy', 'chat-history'].map((id) => 
 ---
 <StarlightPage frontmatter={{ title: 'kAIron Docs', description: 'Learn kAIron and build your first chatbot.', template: 'splash', pagefind: false }}>
 	<div class="kn-home">
-		<HomeFx />
 		<LandingNav />
 		<section class="kn-hero" aria-labelledby="kn-hero-h">
 			<HeroBackdrop />

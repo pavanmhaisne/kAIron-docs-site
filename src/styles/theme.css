@@ -769,7 +769,7 @@ h3 {
 .kn-hero {
 	padding: clamp(1.75rem, 1rem + 3vw, 3.5rem);
 	border-radius: var(--kn-radius-l);
-	background: radial-gradient(48rem 24rem at 100% 0%, var(--kn-glow), transparent 70%), var(--kn-tint);
+	background: var(--kn-surface);
 	border: 1px solid var(--sl-color-hairline);
 }
 .kn-hero h1 {
@@ -1544,145 +1544,27 @@ h3 {
 .kn-bg > * {
 	margin: 0;
 }
+/* one soft light behind the chat, and a quiet dot pattern that fades out */
 .kn-bg__glow {
 	position: absolute;
-	width: 34rem;
-	height: 34rem;
+	top: 50%;
+	right: 6%;
+	width: 36rem;
+	height: 36rem;
+	transform: translateY(-50%);
 	border-radius: 50%;
-	opacity: 0.5;
-	will-change: transform;
+	background: radial-gradient(circle, color-mix(in srgb, var(--sl-color-blue) 16%, transparent), transparent 68%);
 }
-.kn-bg__glow--a {
-	top: -14rem;
-	right: -8rem;
-	background: radial-gradient(circle, var(--kn-brand, #e35139), transparent 65%);
-}
-.kn-bg__glow--b {
-	bottom: -18rem;
-	left: 10%;
-	background: radial-gradient(circle, #ff9d4d, transparent 65%);
-	opacity: 0.32;
-}
-.kn-bg__glow--c {
-	top: 20%;
-	left: -12rem;
-	background: radial-gradient(circle, #b8332a, transparent 65%);
-	opacity: 0.3;
-}
-:root[data-theme='light'] .kn-bg__glow {
-	opacity: 0.28;
-}
-:root[data-theme='light'] .kn-bg__glow--b,
-:root[data-theme='light'] .kn-bg__glow--c {
-	opacity: 0.2;
-}
-.kn-bg__grid {
+.kn-bg__dots {
 	position: absolute;
 	inset: 0;
-	background-image:
-		linear-gradient(to right, color-mix(in srgb, var(--sl-color-white) 7%, transparent) 1px, transparent 1px),
-		linear-gradient(to bottom, color-mix(in srgb, var(--sl-color-white) 7%, transparent) 1px, transparent 1px);
-	background-size: 44px 44px;
-	mask-image: radial-gradient(ellipse 80% 75% at 70% 40%, #000 20%, transparent 75%);
-}
-.kn-bg__net {
-	position: absolute;
-	inset: 0;
-	width: 100%;
-	height: 100%;
-	opacity: 0.55;
-}
-.kn-bg__link {
-	stroke: color-mix(in srgb, var(--sl-color-accent) 35%, transparent);
-	stroke-width: 1;
-}
-.kn-bg__pulse {
-	stroke: var(--sl-color-accent-high);
-	stroke-width: 2;
-	stroke-linecap: round;
-	stroke-dasharray: 6 94;
-	stroke-dashoffset: 6;
-}
-:root[data-theme='light'] .kn-bg__pulse {
-	stroke: var(--sl-color-accent);
-}
-.kn-bg__node {
-	position: absolute;
-	width: 9px;
-	height: 9px;
-	margin: -4.5px 0 0 -4.5px;
-	border-radius: 50%;
-	background: var(--sl-color-accent);
-	box-shadow: 0 0 0 4px color-mix(in srgb, var(--sl-color-accent) 22%, transparent);
-	opacity: 0.8;
-}
-@media (max-width: 49.99rem) {
-	.kn-bg__net,
-	.kn-bg__node {
-		opacity: 0.35;
-	}
-	.kn-bg__glow {
-		width: 22rem;
-		height: 22rem;
-	}
-}
-@media (prefers-reduced-motion: no-preference) {
-	.kn-bg__pulse {
-		animation: kn-travel 5s linear infinite;
-		animation-delay: var(--d, 0s);
-	}
-	.kn-bg__node {
-		animation: kn-beat 3s ease-in-out infinite;
-		animation-delay: var(--d, 0s);
-	}
-	.kn-bg.is-off * {
-		animation-play-state: paused;
-	}
-}
-@keyframes kn-drift-a {
-	to {
-		transform: translate(-9rem, 7rem) scale(1.15);
-	}
-}
-@keyframes kn-drift-b {
-	to {
-		transform: translate(12rem, -6rem) scale(0.9);
-	}
-}
-@keyframes kn-drift-c {
-	to {
-		transform: translate(8rem, 9rem) scale(1.2);
-	}
-}
-@keyframes kn-travel {
-	from {
-		stroke-dashoffset: 6;
-	}
-	to {
-		stroke-dashoffset: -100;
-	}
-}
-@keyframes kn-beat {
-	0%,
-	100% {
-		transform: scale(1);
-		opacity: 0.6;
-	}
-	50% {
-		transform: scale(1.35);
-		opacity: 1;
-	}
-}
-.kn-bg__layer {
-	position: absolute;
-	inset: 0;
-	mask-image: linear-gradient(to right, transparent 12%, #000 48%);
+	background-image: radial-gradient(color-mix(in srgb, var(--sl-color-gray-3) 34%, transparent) 1px, transparent 1.4px);
+	background-size: 22px 22px;
+	mask-image: radial-gradient(ellipse 60% 85% at 78% 50%, #000 0%, transparent 72%);
 }
 @media (max-width: 61.99rem) {
-	.kn-bg__layer {
-		opacity: 0.4;
-		mask-image: none;
-	}
+	.kn-bg__glow { right: -30%; width: 26rem; height: 26rem; }
+	.kn-bg__dots { mask-image: radial-gradient(ellipse 90% 70% at 50% 100%, #000 0%, transparent 70%); }
 }
 
 /* =====================================================================
@@ -1901,6 +1783,9 @@ h3 {
 	background: var(--sl-color-accent);
 	box-shadow: 0 0 0 5px color-mix(in srgb, var(--sl-color-accent) 25%, transparent);
 }
+.kn-node--src.kn-node--lit .kn-node__dot::after {
+	display: block;
+}
 .kn-node--lit .kn-node__dot::after {
 	transform: translateY(-1px) rotate(-45deg) scale(1);
 	opacity: 1;
@@ -2036,64 +1921,10 @@ h3 {
 	margin: 0;
 }
 
-/* =====================================================================
-   Home ambient background (HomeFx)
-   ===================================================================== */
 .kn-home {
 	position: relative;
 	isolation: isolate;
 }
-.kn-fx {
-	position: fixed;
-	inset: 0;
-	z-index: -1;
-	pointer-events: none;
-	overflow: hidden;
-}
-.kn-fx > * {
-	margin: 0;
-}
-.kn-fx__field {
-	position: absolute;
-	width: 56vmax;
-	height: 56vmax;
-	border-radius: 50%;
-	will-change: transform;
-}
-.kn-fx__field--a {
-	top: -35vmax;
-	right: -20vmax;
-	background: radial-gradient(circle, rgb(227 81 57 / 0.2), transparent 62%);
-}
-.kn-fx__field--b {
-	bottom: -40vmax;
-	left: -25vmax;
-	background: radial-gradient(circle, rgb(255 157 77 / 0.14), transparent 62%);
-}
-.kn-fx__field--c {
-	top: 25%;
-	left: 30%;
-	background: radial-gradient(circle, rgb(196 61 122 / 0.1), transparent 62%);
-}
-:root[data-theme='light'] .kn-fx__field--a { background: radial-gradient(circle, rgb(227 81 57 / 0.13), transparent 62%); }
-:root[data-theme='light'] .kn-fx__field--b { background: radial-gradient(circle, rgb(255 157 77 / 0.13), transparent 62%); }
-:root[data-theme='light'] .kn-fx__field--c { background: radial-gradient(circle, rgb(196 61 122 / 0.07), transparent 62%); }
-.kn-fx__net {
-	position: absolute;
-	inset: 0;
-	opacity: 0;
-	transition: opacity 1200ms var(--kn-ease);
-}
-.kn-fx.is-on .kn-fx__net {
-	opacity: 1;
-}
-@media (prefers-reduced-motion: no-preference) {
-	.kn-fx__field--a { animation: kn-field-a 32s ease-in-out infinite alternate; }
-	.kn-fx__field--b { animation: kn-field-b 38s ease-in-out infinite alternate; }
-}
-@keyframes kn-field-a { to { transform: translate(-14vmax, 10vmax) scale(1.12); } }
-@keyframes kn-field-b { to { transform: translate(16vmax, -8vmax) scale(0.92); } }
-@keyframes kn-field-c { to { transform: translate(-10vmax, 12vmax) scale(1.18); } }
 
 /* =====================================================================
    Topic card headers: minimal, single accent on a quiet surface
@@ -2330,3 +2161,7 @@ mobile-starlight-toc a[aria-current='true'] { color: var(--sl-color-blue); }
 .kn-sitefoot a { color: var(--sl-color-gray-2); text-decoration: none; }
 .kn-sitefoot a:hover { color: var(--sl-color-blue); text-decoration: underline; }
 @media (max-width: 50rem) { .kn-sitefoot { grid-template-columns: 1fr 1fr; } .kn-sitefoot__brand { grid-column: 1 / -1; } }
+
+/* Home topic cards: icons and hover arrow in the app blue, like Learn and Topics */
+.kn-tc__ico { color: var(--sl-color-blue); }
+.kn-tc:hover .kn-tc__go { color: var(--sl-color-blue); }

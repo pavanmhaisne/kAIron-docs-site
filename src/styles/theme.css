@@ -834,6 +834,48 @@ h3 {
 :root[data-theme='light'] .kn-hero__popular a {
 	color: var(--sl-color-accent);
 }
+/* Popular links as quiet pills with a nudging arrow */
+.kn-hero__popular { align-items: center; gap: var(--kn-space-2); }
+.kn-hero__popular > span {
+	flex: 0 0 100%;
+	margin: 0 0 0.1rem;
+	font-size: 0.8rem;
+	font-weight: 650;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--sl-color-gray-3);
+}
+.kn-hero__popular a {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	padding: 0.35rem 0.75rem;
+	border: 1px solid var(--sl-color-hairline);
+	border-radius: 999px;
+	white-space: nowrap;
+	background: color-mix(in srgb, var(--sl-color-bg) 70%, transparent);
+	color: var(--sl-color-white);
+	font-size: 0.9rem;
+	font-weight: 560;
+	text-decoration: none;
+	transition: border-color var(--kn-fast) var(--kn-ease), background var(--kn-fast) var(--kn-ease), color var(--kn-fast) var(--kn-ease), transform var(--kn-fast) var(--kn-ease);
+}
+.kn-hero__popular a::after {
+	content: '→';
+	color: var(--sl-color-accent);
+	transition: transform var(--kn-fast) var(--kn-ease);
+}
+.kn-hero__popular a:hover {
+	border-color: var(--sl-color-accent);
+	background: color-mix(in srgb, var(--sl-color-accent) 10%, var(--sl-color-bg));
+	transform: translateY(-1px);
+}
+.kn-hero__popular a:hover::after { transform: translateX(3px); }
+:root[data-theme='light'] .kn-hero__popular a { color: var(--sl-color-white); }
+@media (prefers-reduced-motion: reduce) {
+	.kn-hero__popular a, .kn-hero__popular a::after { transition: none; }
+	.kn-hero__popular a:hover, .kn-hero__popular a:hover::after { transform: none; }
+}
 .kn-section-head h2,
 .kn-start h2 {
 	margin: 0;
@@ -1976,6 +2018,8 @@ h3 {
 
 /* Learn */
 .kn-lp { gap: var(--kn-space-7); }
+/* The sticky header lives in this wrapper, so it releases once the steps end */
+.kn-lp__build { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--kn-space-7); }
 .kn-lp h1 { margin: 0; font-weight: 700; font-size: clamp(2.2rem, 1.6rem + 2vw, 3rem); color: var(--sl-color-white); }
 .kn-lp__head { position: sticky; top: var(--sl-nav-height); z-index: 6; padding-block: var(--kn-space-3) var(--kn-space-4); background: var(--sl-color-bg); border-bottom: 1px solid var(--sl-color-hairline); }
 .kn-lp__head h1 { font-size: clamp(1.9rem, 1.5rem + 1.4vw, 2.4rem); }
@@ -2127,8 +2171,9 @@ mobile-starlight-toc a[aria-current='true'] { color: var(--sl-color-blue); }
 
 /* Videos: the topic filter stays under the top bar while the cards scroll beneath it */
 .kn-vfilter { position: sticky; top: var(--sl-nav-height); z-index: 6; margin-top: calc(-1 * var(--kn-space-5)); padding-block: var(--kn-space-3); background: var(--sl-color-bg); border-bottom: 1px solid var(--sl-color-hairline); }
-.kn-vfilter .kn-filter { gap: 0.4rem; }
-.kn-vfilter .kn-filter button { padding: 0.4rem 0.85rem; font-size: 0.95rem; }
+.kn-vfilter .kn-filter { gap: 0.35rem; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+.kn-vfilter .kn-filter::-webkit-scrollbar { display: none; }
+.kn-vfilter .kn-filter button { padding: 0.35rem 0.7rem; font-size: 0.9rem; white-space: nowrap; flex: none; }
 @media (max-width: 40rem) { .kn-vfilter .kn-filter { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } .kn-vfilter .kn-filter button { white-space: nowrap; flex: none; } }
 
 /* Videos on a phone: the swipeable filter row must not widen the page */

@@ -28,7 +28,7 @@ const { prev, next } = pagination;
 	{next ? <a class="kn-pager__next" href={next.href} rel="next"><span class="kn-pager__dir">Next</span><span class="kn-pager__title">{next.label}</span></a> : <span />}
 </nav>}
 
-<footer class="kn-sitefoot" data-foot={isLanding ? "" : undefined}>
+{isLanding && <footer class="kn-sitefoot" data-foot="">
 	<div class="kn-sitefoot__brand">
 		<p class="kn-sitefoot__name">k<b>AI</b>ron Docs</p>
 		<p>Guides and videos for building chatbots with kAIron.</p>
@@ -55,7 +55,7 @@ const { prev, next } = pagination;
 			<li><a href="https://app.kairon.com" rel="noopener">Open kAIron</a></li>
 		</ul>
 	</nav>
-</footer>
+</footer>}
 
 <div class="kn-toast" role="status" aria-live="polite" hidden></div>
 

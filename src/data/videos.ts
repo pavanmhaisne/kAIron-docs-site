@@ -64,6 +64,7 @@ import p_slot_mappings from '../assets/screens/slot-mappings/04a-mappings-tab.pn
 import p_lookup from '../assets/screens/lookup/02a-components-page.png';
 import p_synonym from '../assets/screens/synonym/02a-components-page.png';
 import p_regex from '../assets/screens/regex/02a-components-page.png';
+import p_knowledge_vault from '../assets/screens/knowledge-vault/03a-show-more.png';
 
 // One entry per video. `article` is the doc id of the guide the video belongs to.
 export const videos = [
@@ -195,6 +196,8 @@ export const videos = [
     description: "A synonym maps several ways of saying one thing to a single value, so the bot treats them the same.", poster: p_synonym },
   { id: 'regex', article: 'conversation-design/regex', category: 'conversation-design', title: "Create a regex", length: '0:43',
     description: "A regex is a pattern, such as five digits in a row, that kAIron uses to pick values like zip codes out of what the user types.", poster: p_regex },
+  { id: 'knowledge-vault', article: 'knowledge-and-ai/knowledge-vault', category: 'knowledge-and-ai', title: "Use the Knowledge Vault", length: '0:46',
+    description: "The Knowledge Vault lists the question and answer stories of your bot and holds the content that an LLM can answer from.", poster: p_knowledge_vault },
 ] as const;
 
 export const videoById = (id: string) => videos.find((v) => v.id === id)!;

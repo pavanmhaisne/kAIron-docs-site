@@ -1,0 +1,109 @@
+---
+title: "Use the Knowledge Vault"
+description: "The Knowledge Vault lists the question and answer stories of your bot and holds the content that an LLM can answer from."
+lastUpdated: 2026-12-31
+sidebar:
+  order: 30
+related:
+  - knowledge-and-ai/upload-a-collection
+  - knowledge-and-ai/training-data-and-model
+  - actions/add-a-prompt-action
+---
+import Video from '../../../components/Video.astro';
+import Steps from '../../../components/Steps.astro';
+import Shot from '../../../components/Shot.astro';
+import s02aMenuExpanded from '../../../assets/screens/knowledge-vault/02a-menu-expanded.png';
+import s02bRasaQa from '../../../assets/screens/knowledge-vault/02b-rasa-qa.png';
+import s03aShowMore from '../../../assets/screens/knowledge-vault/03a-show-more.png';
+import s04aFilterOpen from '../../../assets/screens/knowledge-vault/04a-filter-open.png';
+import s04bFilterResult from '../../../assets/screens/knowledge-vault/04b-filter-result.png';
+import s05aPageSize from '../../../assets/screens/knowledge-vault/05a-page-size.png';
+import s06aDownloadDone from '../../../assets/screens/knowledge-vault/06a-download-done.png';
+import s07aLlmStorage from '../../../assets/screens/knowledge-vault/07a-llm-storage.png';
+import s07bFaqDisabled from '../../../assets/screens/knowledge-vault/07b-faq-disabled.png';
+
+<Video id="knowledge-vault" />
+
+You need a bot. See [Create your first bot](/getting-started/create-your-first-bot/).
+
+## What it is
+
+The **Knowledge Vault** has two tabs. **RASA Q&A** is a table of the question and answer stories of the bot. **LLM Content Storage** holds content for LLM answers. The walkthrough creates a new bot, opens the Knowledge Vault, reads the table, searches and filters it, changes the page size, downloads the stories as a CSV file and then opens the **LLM Content Storage** tab. It does not add or change any story.
+
+<Steps>
+
+1. **Open the Knowledge Vault.**
+
+   The left menu is collapsed to icons. Select the **Create** icon (the pencil) to expand it, then select **Knowledge Vault**.
+
+   <Shot src={s02aMenuExpanded} alt="The left menu expanded after selecting the Create icon" caption="The left menu expanded after selecting the Create icon. Knowledge Vault is listed under Create." />
+
+   The page opens on the **RASA Q&A** tab. A second tab, **LLM Content Storage**, is next to it.
+
+   <Shot src={s02bRasaQa} alt="The Knowledge Vault page opens on the RASA Q&A tab" caption="The Knowledge Vault page opens on the RASA Q&A tab. A table lists the question and answer stories of the bot. The LLM Content Storage tab is next to it." />
+
+2. **Read the Q&A table.**
+
+   Each row is one question and answer story. The columns are **Story Name**, **Intent Name**, **Training Phrases**, **Utterance** and **Response**. A new bot has two rows, `greet` and `bye`. Select **Show More...** in a row to list all its training phrases.
+
+   <Shot src={s03aShowMore} alt="After you select Show More..., the row lists all its training phrases" caption="After you select Show More..., the row lists all its training phrases. The link changes to Show Less...." />
+
+3. **Search and filter.**
+
+   Select the filter icon at the top right of the table. A search box and a search box for each column appear. Type `bye` in the top search box.
+
+   <Shot src={s04aFilterOpen} alt="The filter icon is selected" caption="The filter icon is selected. A search box appears above the table and each column gets its own search box." />
+
+   <Shot src={s04bFilterResult} alt="Only the bye story is left in the table." caption="Only the bye story is left in the table." />
+
+   Select the filter icon again to switch the filters off and clear them. Its tooltip says **Disable and clear filters**.
+
+4. **Change the page size.**
+
+   At the bottom of the table, open the **Page Size** list. The sizes are 5, 10, 15, 20, 25 and 30 rows. Use the page buttons or **Go to page** to move between pages.
+
+   <Shot src={s05aPageSize} alt="The Page Size list offers 5, 10, 15, 20, 25 and 30 rows." caption="The Page Size list offers 5, 10, 15, 20, 25 and 30 rows." />
+
+5. **Download the Q&A stories.**
+
+   Select the download icon next to the filter icon. Its tooltip says **Download Q&A Stories as CSV**. kAIron saves the file `faq.csv` and shows **File download finished**.
+
+   <Shot src={s06aDownloadDone} alt="A green File download finished message appears after you select the download icon." caption="A green File download finished message appears after you select the download icon." />
+
+6. **Open LLM Content Storage.**
+
+   Select the **LLM Content Storage** tab.
+
+   <Shot src={s07aLlmStorage} alt="The LLM Content Storage tab has a Default tab, an Add Content button, an Add FAQ Table button and a message that Knowledge Vault helps the bot use an LLM to write better answers." caption="The LLM Content Storage tab has a Default tab, an Add Content button, an Add FAQ Table button and a message that Knowledge Vault helps the bot use an LLM to write better answers." />
+
+   The message on the tab says to contact support on Discord or by email to get started. Point at the **Add FAQ Table** button to see why it cannot be selected.
+
+   <Shot src={s07bFaqDisabled} alt="The Add FAQ Table button is disabled" caption="The Add FAQ Table button is disabled. Its tooltip says: This button is disabled. Please contact our support team on discord or reach out to us on kairon@nimblework.com to get started." />
+
+</Steps>
+
+## Fields used
+
+| Field | Example value | What it does |
+| --- | --- | --- |
+| RASA Q&A table | Columns **Story Name**, **Intent Name**, **Training Phrases**, **Utterance**, **Response** | One row for each question and answer story of the bot. |
+| Show More... / Show Less... | In the **Training Phrases** column | Lists all training phrases of the row, or collapses them. |
+| Filter icon | Top right of the table | Shows a search box for the table and one for each column. Selecting it again clears the filters. |
+| Download icon | Next to the filter icon | Downloads the Q&A stories as the file `faq.csv`. |
+| Page Size | 5, 10, 15, 20, 25 or 30 | How many rows the table shows on one page. |
+| LLM Content Storage tab | **Default** tab, **Add Content**, **Add FAQ Table** | Holds content for LLM answers. It needs to be switched on by support. |
+
+## Result
+
+You now know where the question and answer stories live, how to find and export them, and that LLM Content Storage has to be enabled for your account first.
+
+**Verified in the recording.** The table, search, filter, page size list and CSV download worked. The **Add FAQ Table** button was disabled with the tooltip shown above.
+## If something does not match
+
+### You cannot select Add FAQ Table
+
+The button is disabled for this account. Its tooltip says to contact support on Discord or at the support email to get started.
+
+### A story you expect is not in the table
+
+Clear the filters with the filter icon, then check the page size and the page number at the bottom of the table.

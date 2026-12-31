@@ -1,7 +1,7 @@
 ---
 title: Glossary
 description: Plain-language meanings of the words used in these guides, with a link to the guide that shows each one.
-lastUpdated: 2026-12-30
+lastUpdated: 2026-12-31
 sidebar:
   order: 3
 related:
@@ -20,6 +20,10 @@ These are the words the guides use most. Each entry links to the guide that show
 - **Rule**: A story type that runs its response every time the intent is recognised. You create one Rule for each intent. See [Connect responses with a Rule](/conversation-design/connect-responses-with-rule-stories/).
 - **Slot**: Stores one value, such as a name or an age. See [Create slots to store answers](/conversation-design/slots/).
 - **Form**: Asks for a list of slots, one question at a time, and stores each answer. See [Create a form that asks questions](/conversation-design/forms/).
+- **Slot mapping**: Tells kAIron how to fill a slot automatically, for example with a fixed value when the bot recognises an intent. See [Create a slot mapping](/conversation-design/slot-mappings/).
+- **Lookup**: A named list of words, such as city names, that kAIron uses to recognise values in what the user types. See [Create a lookup table](/conversation-design/lookup/).
+- **Synonym**: Maps several ways of saying one thing to a single value, so the bot treats them the same. See [Create a synonym](/conversation-design/synonym/).
+- **Regex**: A pattern, such as five digits in a row, that kAIron uses to pick values like zip codes out of what the user types. See [Create a regex](/conversation-design/regex/).
 
 ## Actions
 
@@ -28,10 +32,36 @@ These are the words the guides use most. Each entry links to the guide that show
 - **Pyscript action**: Runs a short Python script when the bot reaches that step. See [Create a Pyscript action](/actions/pyscript-action/).
 - **Callback**: A script that a callback action runs. You create the script first, then use it in the action. See [Create a callback](/actions/create-a-callback/).
 - **Prompt action**: Sends the user's question to a large language model and sends its answer back to the chat, following the instructions you give. See [Add a prompt action](/actions/add-a-prompt-action/).
+- **Email action**: Sends an email through your own SMTP server when the story reaches it, and can reply in the chat. See [Create an email action](/actions/email-action/).
+- **Razorpay action**: Creates a Razorpay payment link for a customer from inside a chat. See [Create a Razorpay action](/actions/create-a-razorpay-action/).
+- **Google Search action**: Searches the web with a Google search engine when the bot reaches that step in a story. See [Add a Google Search action](/actions/google-action/).
+- **Reset Slot action**: Changes the value of one or more slots when the bot reaches that step, either clearing them or setting a new value. See [Add a Reset Slot action](/actions/reset-slot-action/).
+- **Store Page action**: Stores a page name for the sender when the bot reaches that step in a story. See [Add a Store Page action](/actions/store-page-action/).
+- **Two Stage Fallback action**: Asks the user to confirm what they meant when the bot is not sure which intent matches. See [Set up the Two Stage Fallback action](/actions/two-stage-fallback-action/).
+- **Voice action**: Places a phone call through a telephony provider when the bot reaches that step in a story. See [Add a Voice action](/actions/voice-action/).
+- **Live Agent action**: Hands the conversation to a human agent and sets the messages the bot sends around the handover. See [Set up the Live Agent action](/actions/live-agent-action/).
+- **Simple Agent action**: Hands a step of the conversation to one of the agents you have created for the bot. See [Add a Simple Agent action](/actions/simple-agent-action/).
+- **Database action**: Looks up data in a FAQ table of type Payload and replies with a text you set. See [Add a Database action](/actions/database-action/).
+- **Schedule action**: Runs a callback action at a time you set. See [Add a Schedule action](/actions/schedule-action/).
+- **Parallel action**: Runs several actions at the same time when the bot reaches that step in a story. See [Add a Parallel action](/actions/parallel-action/).
 
 ## Data and training
 
 - **Components**: The page where you manage a bot's intents, utterances, actions and other building blocks. In the left menu, open **Create**, then **Components**.
 - **Training**: Teaches the bot your intents, responses and stories. After a training run, the bot answers in the chat window. See [Train your bot and test it](/test-and-train/train-and-test-your-bot/).
 - **Custom collection**: A table of records that belongs to your bot, built from a CSV file. Your bot, its callbacks and its broadcasts can read the records. See [Upload a custom collection](/knowledge-and-ai/upload-a-collection/).
+- **Knowledge Vault**: Lists the question and answer stories of your bot on the **RASA Q&A** tab and holds the content an LLM can answer from on the **LLM Content Storage** tab. See [Use the Knowledge Vault](/knowledge-and-ai/knowledge-vault/).
+- **LLM** (large language model): The AI model that writes an answer from the instructions and facts you give it. The prompt action and the Knowledge Vault use one. See [Add a prompt action](/actions/add-a-prompt-action/).
+- **Training history**: The list of training runs of a bot, with who started each run, when, and its status. See [Run a training and read its status](/test-and-train/run-a-training/).
+- **Model**: What kAIron builds when it trains the bot. You can download the training files and the trained model. See [Upload training data and download the model](/knowledge-and-ai/training-data-and-model/).
 - **Chat history**: kAIron saves each message a user sends to your bot. **Chat History** shows the message, the intent it matched, the action that ran and the reply. See [Read and download your chat history](/monitor/chat-history/).
+
+## Monitor and deploy
+
+- **Bot Analytics**: A dashboard of widgets that shows how your bot is used, from conversations to user metrics. See [Read the Bot Analytics dashboard](/monitor/bot-analytics/).
+- **Analytics pipeline**: Runs a callback on a schedule and can trigger an action, such as an email, with the result. See [Create a callback and an analytics pipeline](/monitor/analytics-pipeline-callback-and-schedule/).
+- **Action logs**: A list of every action your bot ran, with its name, the user message, the time and the status. See [Read the action logs](/monitor/action-logs/).
+- **Chat widget**: The round chat button that visitors use to talk to your bot on a web page. You generate its code on the **Configure Client** page. See [Deploy the chat widget with Configure Client](/channels-and-deployment/deploy-the-chat-widget/).
+- **Integration token**: A token that lets an outside system call your bot. You can revoke it when you no longer need it. See [Create and revoke an integration token](/channels-and-deployment/create-an-integration-token/).
+- **Broadcast**: A message sent to a list of phone numbers over your WhatsApp channel. See [One-time WhatsApp broadcast](/channels-and-deployment/broadcast-notification/).
+- **Member**: A colleague you invite to your bot by email, with the permissions you choose. See [Invite a member to your bot](/channels-and-deployment/manage-members/).

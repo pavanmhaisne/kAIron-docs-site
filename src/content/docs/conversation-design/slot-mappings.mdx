@@ -1,0 +1,120 @@
+---
+title: "Create a slot mapping"
+description: "A slot mapping tells kAIron how to fill a slot automatically, for example with a fixed value when the bot recognises an intent."
+lastUpdated: 2026-12-31
+sidebar:
+  order: 30
+related:
+  - conversation-design/slots
+  - conversation-design/forms
+  - conversation-design/use-a-form-in-a-story
+---
+import Video from '../../../components/Video.astro';
+import Steps from '../../../components/Steps.astro';
+import Shot from '../../../components/Shot.astro';
+import s03aComponentsPage from '../../../assets/screens/slot-mappings/03a-components-page.png';
+import s03bSlotForm from '../../../assets/screens/slot-mappings/03b-slot-form.png';
+import s03cSlotSaved from '../../../assets/screens/slot-mappings/03c-slot-saved.png';
+import s04aMappingsTab from '../../../assets/screens/slot-mappings/04a-mappings-tab.png';
+import s04bMappingForm from '../../../assets/screens/slot-mappings/04b-mapping-form.png';
+import s05aSlotChosen from '../../../assets/screens/slot-mappings/05a-slot-chosen.png';
+import s06aMappingTypes from '../../../assets/screens/slot-mappings/06a-mapping-types.png';
+import s06bFromIntent from '../../../assets/screens/slot-mappings/06b-from-intent.png';
+import s06cIntentList from '../../../assets/screens/slot-mappings/06c-intent-list.png';
+import s06dMappingFilled from '../../../assets/screens/slot-mappings/06d-mapping-filled.png';
+import s07aMappingSaved from '../../../assets/screens/slot-mappings/07a-mapping-saved.png';
+
+<Video id="slot-mappings" />
+
+You need a bot. See [Create your first bot](/getting-started/create-your-first-bot/).
+
+## What it is
+
+A **slot mapping** links a slot to the way its value is found. The walkthrough creates a new bot and a text slot called `language`, opens the **Slot Mappings** tab and adds a **From Intent** mapping: when the bot recognises the intent `greet`, it sets `language` to `English`. It does not train the bot or use the slot in a story. For slot mappings inside a form, see the form guides.
+
+<Steps>
+
+1. **Create a slot.**
+
+2. **Open the Slots tab.**
+
+   In the left menu, open **Create**, then select **Components**.
+
+   <Shot src={s03aComponentsPage} alt="The Components page" caption="The Components page. The tabs Intents, Utterances, Actions, Slots, Slot Mappings, Lookup, Synonym and Regex are at the top." />
+
+   A slot mapping fills a slot, so the slot must exist first. Select the **Slots** tab.
+
+   Type `language` in the **Search or add** box and press Shift+Enter. In the slot editor open the **Type** list, choose **Text** and select **Save**.
+
+   <Shot src={s03bSlotForm} alt="The slot language with its type set to Text." caption="The slot language with its type set to Text." />
+
+   <Shot src={s03cSlotSaved} alt="A green message confirms the slot was saved." caption="A green message confirms the slot was saved." />
+
+3. **Open Slot Mappings.**
+
+   Select the **Slot Mappings** tab. It sits in the **Form** group. Then select **Add New**.
+
+   <Shot src={s04aMappingsTab} alt="The Slot Mappings tab has a Search or add box and an Add New button." caption="The Slot Mappings tab has a Search or add box and an Add New button." />
+
+   <Shot src={s04bMappingForm} alt="The Slot Mapping form has a Slot Name list and a Mappings section with an Add button." caption="The Slot Mapping form has a Slot Name list and a Mappings section with an Add button." />
+
+4. **Choose the slot.**
+
+   Click the **Slot Name** list, type `language` and select the slot from the list.
+
+   <Shot src={s05aSlotChosen} alt="The slot language is chosen in the Slot Name list." caption="The slot language is chosen in the Slot Name list." />
+
+5. **Add a mapping.**
+
+   Select **Add** in the **Mappings** section. A card **Mapping -1** opens. Open its **Type** list to see the three mapping types.
+
+   <Shot src={s06aMappingTypes} alt="The Type list offers three mapping types: From Entity, From Intent and From Trigger Intent." caption="The Type list offers three mapping types: From Entity, From Intent and From Trigger Intent." />
+
+   Choose **From Intent**. This type sets the slot to a fixed value when the bot recognises a chosen intent.
+
+   <Shot src={s06bFromIntent} alt="After you choose From Intent, the card shows Value, Intent, Not Intent, Active Loop and Requested Slot" caption="After you choose From Intent, the card shows Value, Intent, Not Intent, Active Loop and Requested Slot. Value is required." />
+
+   Type `English` in the **Value** field. Open the **Intent** list and choose `greet`.
+
+   <Shot src={s06cIntentList} alt="The Intent list shows the intents of the bot." caption="The Intent list shows the intents of the bot." />
+
+   <Shot src={s06dMappingFilled} alt="The mapping is filled in: type From Intent, Value English and Intent greet." caption="The mapping is filled in: type From Intent, Value English and Intent greet." />
+
+6. **Save the mapping.**
+
+   Select **Save**.
+
+   <Shot src={s07aMappingSaved} alt="A green Slot mapping added message appears and language shows in the list on the left." caption="A green Slot mapping added message appears and language shows in the list on the left." />
+
+</Steps>
+
+## Fields used
+
+| Field | Example value | What it does |
+| --- | --- | --- |
+| Slot `language` | Type **Text** | The slot the mapping fills. |
+| Slot Name | `language` | The slot this mapping belongs to. |
+| Type | **From Intent** | The three types are **From Entity**, **From Intent** and **From Trigger Intent**. |
+| Value | `English` | The fixed value the slot gets. Required. |
+| Intent | `greet` | The mapping applies when this intent is recognised. |
+
+## Result
+
+After you save, the mapping is listed under the slot name and can be opened again.
+
+**Verified in the recording.** The mapping saved and `language` showed in the list.
+## If something does not match
+
+### The slot is not in the Slot Name list
+
+Create the slot first on the **Slots** tab, then come back to **Slot Mappings**.
+
+### You cannot select Save
+
+For **From Intent** the **Value** field is required.
+
+
+## What this guide does not cover
+
+- The meaning of **From Entity** and **From Trigger Intent**, and of **Not Intent**, **Active Loop** and **Requested Slot**, was not tested. Only the fields were shown.
+- The mapping was not used in a story or form, and the bot was not trained, so the result in chat was not verified.

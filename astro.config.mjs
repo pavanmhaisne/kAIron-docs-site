@@ -4,7 +4,7 @@ import starlight from '@astrojs/starlight';
 
 export default defineConfig({
 	site: 'https://kairondocs.vercel.app',
-	// Old section URL, before Monitor was split from Test and train.
+	// Old section URL, before Monitor was split from Train.
 	redirects: {
 		'/test-train-monitor/action-logs': '/monitor/action-logs/',
 		'/test-train-monitor/analytics-pipeline-callback-and-schedule': '/monitor/analytics-pipeline-callback-and-schedule/',
@@ -56,9 +56,9 @@ export default defineConfig({
 					{ label: 'Slots, voice and live chat', items: ['actions/reset-slot-action', 'actions/voice-action', 'actions/live-agent-action'] },
 				] },
 				{ label: 'Knowledge and AI', items: [{ autogenerate: { directory: 'knowledge-and-ai' } }] },
-				{ label: 'Test and train', items: [{ autogenerate: { directory: 'test-and-train' } }] },
+				{ label: 'Train', items: [{ autogenerate: { directory: 'test-and-train' } }] },
 				{ label: 'Monitor', items: [{ autogenerate: { directory: 'monitor' } }] },
-				{ label: 'Channels and deployment', items: [{ autogenerate: { directory: 'channels-and-deployment' } }] },
+				{ label: 'Deploy', items: [{ autogenerate: { directory: 'channels-and-deployment' } }] },
 				{ label: 'Troubleshooting', items: [{ autogenerate: { directory: 'troubleshooting' } }] },
 			],
 		}),

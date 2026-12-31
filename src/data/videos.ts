@@ -60,6 +60,10 @@ import t_file_upload_chat from '../assets/thumbs/file-upload-chat.png';
 import t_broadcast_notification from '../assets/thumbs/broadcast-notification.png';
 import t_broadcast_collection from '../assets/thumbs/broadcast-collection.png';
 import t_broadcast_media from '../assets/thumbs/broadcast-media.png';
+import p_slot_mappings from '../assets/screens/slot-mappings/04a-mappings-tab.png';
+import p_lookup from '../assets/screens/lookup/02a-components-page.png';
+import p_synonym from '../assets/screens/synonym/02a-components-page.png';
+import p_regex from '../assets/screens/regex/02a-components-page.png';
 
 // One entry per video. `article` is the doc id of the guide the video belongs to.
 export const videos = [
@@ -70,14 +74,14 @@ export const videos = [
   { id: 'add-an-intent', article: 'getting-started/add-an-intent', category: 'getting-started', title: 'Add an intent and a training phrase', length: '0:09',
     description: 'Add the intent api_action and give it one training phrase.', poster: t_add_an_intent },
   { id: 'connect-intent-to-action', article: 'conversation-design/connect-intent-to-action', category: 'conversation-design', title: 'Connect an intent to an action in a story', length: '0:45',
-    description: 'Create a rule story, add the intent and the action, and save it.', poster: t_connect_intent_to_action },
+    description: 'Create a Rule, add the intent and the action, and save it.', poster: t_connect_intent_to_action },
   { id: 'train-and-test', article: 'test-and-train/train-and-test-your-bot', category: 'test-and-train', title: 'Train your bot and test it in chat', length: '0:29',
     description: 'Start training, wait for Done, then send a message in the chat window.', poster: t_train_and_test },
   { id: 'prompt-action', article: 'actions/add-a-prompt-action', category: 'actions', title: "Add a prompt action", length: '0:47',
     description: "Create a prompt action that sends the user's question to a large language model and returns its answer.", poster: t_prompt_action },
   { id: 'api-action', article: 'actions/api-action', category: 'actions', title: "Add an API action", length: '2:03',
     description: "An API action calls a web address during a chat and sends a value from the JSON response back to the user.", poster: t_api_action },
-  { id: 'callback-action', article: 'actions/create-a-callback', category: 'actions', title: "Create a callback script", length: '1:56',
+  { id: 'callback-action', article: 'actions/create-a-callback', category: 'actions', title: "Create a callback", length: '1:56',
     description: "A callback is a script that a callback action runs. Create the script first, then use it in an action.", poster: t_callback_action },
   { id: 'razorpay-action', article: 'actions/create-a-razorpay-action', category: 'actions', title: "Create a Razorpay action", length: '1:22',
     description: "A Razorpay action creates a payment link for a customer from inside a chat.", poster: t_razorpay_action },
@@ -87,7 +91,7 @@ export const videos = [
     description: "A Pyscript action runs a short Python script when the bot reaches that step and can send the result to the user.", poster: t_pyscript_action },
   { id: 'integration-token', article: 'channels-and-deployment/create-an-integration-token', category: 'channels-and-deployment', title: "Create and revoke an integration token", length: '0:37',
     description: "Create a token that lets an outside system call your bot, then revoke it when you no longer need it.", poster: t_integration_token },
-  { id: 'deploy', article: 'channels-and-deployment/deploy-the-chat-widget', category: 'channels-and-deployment', title: "Deploy the chat widget on a web page", length: '0:32',
+  { id: 'deploy', article: 'channels-and-deployment/deploy-the-chat-widget', category: 'channels-and-deployment', title: "Deploy the chat widget with Configure Client", length: '0:32',
     description: "Generate the chat widget code in kAIron and add it to a web page so visitors can talk to your bot.", poster: t_deploy },
   { id: 'manage-members', article: 'channels-and-deployment/manage-members', category: 'channels-and-deployment', title: "Invite a member to your bot", length: '0:30',
     description: "Invite a colleague to your bot by email and choose what they are allowed to do.", poster: t_manage_members },
@@ -153,8 +157,8 @@ export const videos = [
     description: "Create a plain text response and a response with two buttons.", poster: t_text_and_buttons },
   { id: 'link-and-image', article: 'conversation-design/link-and-image-responses', category: 'conversation-design', title: "Create link and image responses", length: '0:14',
     description: "Create a response that shows a link and a response that shows an image with a caption.", poster: t_link_and_image },
-  { id: 'rule-stories', article: 'conversation-design/connect-responses-with-rule-stories', category: 'conversation-design', title: "Connect responses with rule stories", length: '0:26',
-    description: "Create one rule story for each intent so the bot sends the matching response.", poster: t_rule_stories },
+  { id: 'rule-stories', article: 'conversation-design/connect-responses-with-rule-stories', category: 'conversation-design', title: "Connect responses with a Rule", length: '0:26',
+    description: "Create one Rule for each intent so the bot sends the matching response.", poster: t_rule_stories },
   { id: 'train-test-responses', article: 'conversation-design/train-and-test-responses', category: 'conversation-design', title: "Train and test your responses", length: '0:11',
     description: "Train the bot, then test the text, buttons and link responses in the chat window with slash commands.", poster: t_train_test_responses },
   { id: 'form-create', article: 'conversation-design/forms', category: 'conversation-design', title: "Create a form that asks questions", length: '0:17',
@@ -164,7 +168,7 @@ export const videos = [
   { id: 'form-use', article: 'conversation-design/use-a-form-in-a-story', category: 'conversation-design', title: "Use a form in a story", length: '0:18',
     description: "Connect an intent, a form and a response in a story, then train and test the bot.", poster: t_form_use },
   { id: 'analytics-callback-schedule', article: 'monitor/analytics-pipeline-callback-and-schedule', category: 'monitor', title: "Create a callback and an analytics pipeline", length: '0:28',
-    description: "Create a callback script, then schedule it in an analytics pipeline that triggers an email action.", poster: p2_analytics_callback_schedule },
+    description: "Create a callback, then schedule it in an analytics pipeline that triggers an email action.", poster: p2_analytics_callback_schedule },
   { id: 'analytics-widgets', article: 'monitor/bot-analytics-details', category: 'monitor', title: "Read the other analytics widgets", length: '0:17',
     description: "Read the Fallback, Trend Analysis, User Inputs Not In Training Data, Chat Feedback Metrics and Intents Before Dropoff widgets.", poster: p2_analytics_widgets },
   { id: 'delete-feature', article: 'test-and-train/delete-a-feature', category: 'test-and-train', title: "Delete the story, the response and the intent", length: '0:24',
@@ -183,6 +187,14 @@ export const videos = [
     description: "Pick the recipients of a broadcast from the records of a custom collection, with an optional filter.", poster: t_broadcast_collection },
   { id: 'broadcast-media', article: 'channels-and-deployment/broadcast-media', category: 'channels-and-deployment', title: "Broadcast media upload", length: '0:41',
     description: "Upload images, PDF files and videos that your broadcasts send, and manage them in the Broadcast Media tab.", poster: t_broadcast_media },
+  { id: 'slot-mappings', article: 'conversation-design/slot-mappings', category: 'conversation-design', title: "Create a slot mapping", length: '0:47',
+    description: "A slot mapping tells kAIron how to fill a slot automatically, for example with a fixed value when the bot recognises an intent.", poster: p_slot_mappings },
+  { id: 'lookup', article: 'conversation-design/lookup', category: 'conversation-design', title: "Create a lookup table", length: '0:43',
+    description: "A lookup is a named list of words. kAIron uses it to recognise values such as city names in what the user types.", poster: p_lookup },
+  { id: 'synonym', article: 'conversation-design/synonym', category: 'conversation-design', title: "Create a synonym", length: '0:45',
+    description: "A synonym maps several ways of saying one thing to a single value, so the bot treats them the same.", poster: p_synonym },
+  { id: 'regex', article: 'conversation-design/regex', category: 'conversation-design', title: "Create a regex", length: '0:43',
+    description: "A regex is a pattern, such as five digits in a row, that kAIron uses to pick values like zip codes out of what the user types.", poster: p_regex },
 ] as const;
 
 export const videoById = (id: string) => videos.find((v) => v.id === id)!;

@@ -1,0 +1,88 @@
+---
+title: "Create a synonym"
+description: "A synonym maps several ways of saying one thing to a single value, so the bot treats them the same."
+lastUpdated: 2026-12-31
+sidebar:
+  order: 32
+related:
+  - conversation-design/lookup
+  - conversation-design/regex
+  - getting-started/add-an-intent
+---
+import Video from '../../../components/Video.astro';
+import Steps from '../../../components/Steps.astro';
+import Shot from '../../../components/Shot.astro';
+import s02aComponentsPage from '../../../assets/screens/synonym/02a-components-page.png';
+import s02bSynonymTab from '../../../assets/screens/synonym/02b-synonym-tab.png';
+import s03aSynonymNameTyped from '../../../assets/screens/synonym/03a-synonym-name-typed.png';
+import s03bSynonymAdded from '../../../assets/screens/synonym/03b-synonym-added.png';
+import s03cSynonymEmpty from '../../../assets/screens/synonym/03c-synonym-empty.png';
+import s04aSynonymValues from '../../../assets/screens/synonym/04a-synonym-values.png';
+
+<Video id="synonym" />
+
+You need a bot. See [Create your first bot](/getting-started/create-your-first-bot/).
+
+## What it is
+
+A **synonym** has a name and a list of values that all mean the same thing. The walkthrough creates a new bot, opens **Components**, selects the **Synonym** tab, adds a synonym called `nyc` and gives it three values. It does not train the bot or use the synonym in a story.
+
+<Steps>
+
+1. **Open the Synonym tab.**
+
+   In the left menu, open **Create**, then select **Components**.
+
+   <Shot src={s02aComponentsPage} alt="The Components page" caption="The Components page. The tabs Intents, Utterances, Actions, Slots, Slot Mappings, Lookup, Synonym and Regex are at the top." />
+
+   Select the **Synonym** tab. It sits in the **Entity Extraction** group, next to **Lookup** and **Regex**.
+
+   <Shot src={s02bSynonymTab} alt="The Synonym tab is empty" caption="The Synonym tab is empty. It has a Search or add box and no synonyms yet." />
+
+2. **Create a synonym.**
+
+   Type the name `nyc` in the **Search or add** box and press Shift+Enter.
+
+   <Shot src={s03aSynonymNameTyped} alt="The name nyc is typed in the Search or add box" caption="The name nyc is typed in the Search or add box. A hint says Press shift + enter to add." />
+
+   <Shot src={s03bSynonymAdded} alt="A green message confirms the synonym was added" caption="A green message confirms the synonym was added. nyc now shows in the list on the left." />
+
+   Select `nyc` in the list. The editor shows an **Enter New Synonym** box and the text **No Synonym found!**, because the synonym has no values yet.
+
+   <Shot src={s03cSynonymEmpty} alt="The editor for nyc is open" caption="The editor for nyc is open. It has an Enter New Synonym box and says it has no values yet." />
+
+3. **Add the values.**
+
+   Click the **Enter New Synonym** box, type one value and press Shift+Enter to save it. Repeat for each value. This guide adds `New York City`, `NYC` and `Big Apple`.
+
+   <Shot src={s04aSynonymValues} alt="A green message confirms the value was added and the synonym nyc lists its three values." caption="A green message confirms the value was added and the synonym nyc lists its three values." />
+
+</Steps>
+
+## Fields used
+
+| Field | Example value | What it does |
+| --- | --- | --- |
+| Synonym name | `nyc` | The name of the synonym. Names must be unique across **Lookup**, **Synonym** and **Regex**. |
+| Enter New Synonym | `New York City`, `NYC`, `Big Apple` | One value per entry. Press Shift+Enter to save each one. |
+
+## Result
+
+After you add the values, the synonym shows them in its editor.
+
+**Verified in the recording.** The synonym was added and the three values were saved and listed.
+## If something does not match
+
+### The message says the name has already been used
+
+A name used in **Lookup**, **Synonym** or **Regex** cannot be used again in any of them. Pick another name.
+
+### Nothing is saved when you press Enter
+
+Use Shift+Enter. The hint under the box says **Press Shift + Enter to save**.
+
+
+## What this guide does not cover
+
+- How the bot uses the synonym when it reads a message was not tested: it needs an entity in the training phrases, and this guide does not train the bot.
+- Deleting a synonym or a single value was not recorded.

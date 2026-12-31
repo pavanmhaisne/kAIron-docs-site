@@ -1,0 +1,88 @@
+---
+title: "Create a lookup table"
+description: "A lookup is a named list of words. kAIron uses it to recognise values such as city names in what the user types."
+lastUpdated: 2026-12-31
+sidebar:
+  order: 31
+related:
+  - conversation-design/synonym
+  - conversation-design/regex
+  - getting-started/add-an-intent
+---
+import Video from '../../../components/Video.astro';
+import Steps from '../../../components/Steps.astro';
+import Shot from '../../../components/Shot.astro';
+import s02aComponentsPage from '../../../assets/screens/lookup/02a-components-page.png';
+import s02bLookupTab from '../../../assets/screens/lookup/02b-lookup-tab.png';
+import s03aLookupNameTyped from '../../../assets/screens/lookup/03a-lookup-name-typed.png';
+import s03bLookupAdded from '../../../assets/screens/lookup/03b-lookup-added.png';
+import s03cLookupEmpty from '../../../assets/screens/lookup/03c-lookup-empty.png';
+import s04aLookupValues from '../../../assets/screens/lookup/04a-lookup-values.png';
+
+<Video id="lookup" />
+
+You need a bot. See [Create your first bot](/getting-started/create-your-first-bot/).
+
+## What it is
+
+A **lookup** holds a list of values that belong together, for example city names. The walkthrough creates a new bot, opens **Components**, selects the **Lookup** tab, adds a lookup called `city_names` and gives it three values. It does not train the bot or use the lookup in a story.
+
+<Steps>
+
+1. **Open the Lookup tab.**
+
+   In the left menu, open **Create**, then select **Components**.
+
+   <Shot src={s02aComponentsPage} alt="The Components page" caption="The Components page. The tabs Intents, Utterances, Actions, Slots, Slot Mappings, Lookup, Synonym and Regex are at the top." />
+
+   Select the **Lookup** tab. It sits in the **Entity Extraction** group, next to **Synonym** and **Regex**.
+
+   <Shot src={s02bLookupTab} alt="The Lookup tab is empty" caption="The Lookup tab is empty. It has a Search or add box and no lookups yet." />
+
+2. **Create a lookup.**
+
+   Type the name `city_names` in the **Search or add** box and press Shift+Enter.
+
+   <Shot src={s03aLookupNameTyped} alt="The name city_names is typed in the Search or add box" caption="The name city_names is typed in the Search or add box. A hint says Press shift + enter to add." />
+
+   <Shot src={s03bLookupAdded} alt="A green message confirms the lookup was added" caption="A green message confirms the lookup was added. city_names now shows in the list on the left." />
+
+   Select `city_names` in the list. The editor shows an **Enter New Lookup** box and the text **No Lookup found!**, because the lookup has no values yet.
+
+   <Shot src={s03cLookupEmpty} alt="The editor for city_names is open" caption="The editor for city_names is open. It has an Enter New Lookup box and says it has no values yet." />
+
+3. **Add the values.**
+
+   Click the **Enter New Lookup** box, type one value and press Shift+Enter to save it. Repeat for each value. This guide adds `Paris`, `London` and `Berlin`.
+
+   <Shot src={s04aLookupValues} alt="A green Lookup value added! message appears and the lookup city_names lists its three values with a check box each" caption="A green Lookup value added! message appears and the lookup city_names lists its three values with a check box each. The list is sorted alphabetically: Berlin, London, Paris." />
+
+</Steps>
+
+## Fields used
+
+| Field | Example value | What it does |
+| --- | --- | --- |
+| Lookup name | `city_names` | The name of the list. Names must be unique across **Lookup**, **Synonym** and **Regex**. |
+| Enter New Lookup | `Paris`, `London`, `Berlin` | One value per entry. Press Shift+Enter to save each one. |
+
+## Result
+
+After you add the values, the lookup shows them in its editor.
+
+**Verified in the recording.** The lookup was added and the three values were saved and listed.
+## If something does not match
+
+### The message says the name has already been used
+
+A name used in **Lookup**, **Synonym** or **Regex** cannot be used again in any of them. Pick another name.
+
+### Nothing is saved when you press Enter
+
+Use Shift+Enter. The hint under the box says **Press Shift + Enter to save**.
+
+
+## What this guide does not cover
+
+- How the bot uses the lookup when it reads a message was not tested: it needs an entity in the training phrases, and this guide does not train the bot.
+- Deleting a lookup or a single value was not recorded.

@@ -1,0 +1,87 @@
+---
+title: "Create a regex"
+description: "A regex is a pattern, such as five digits in a row, that kAIron uses to pick values like zip codes out of what the user types."
+lastUpdated: 2026-12-31
+sidebar:
+  order: 33
+related:
+  - conversation-design/lookup
+  - conversation-design/synonym
+  - getting-started/add-an-intent
+---
+import Video from '../../../components/Video.astro';
+import Steps from '../../../components/Steps.astro';
+import Shot from '../../../components/Shot.astro';
+import s02aComponentsPage from '../../../assets/screens/regex/02a-components-page.png';
+import s02bRegexTab from '../../../assets/screens/regex/02b-regex-tab.png';
+import s03aRegexForm from '../../../assets/screens/regex/03a-regex-form.png';
+import s03bRegexFilled from '../../../assets/screens/regex/03b-regex-filled.png';
+import s03cRegexSaved from '../../../assets/screens/regex/03c-regex-saved.png';
+
+<Video id="regex" />
+
+You need a bot. See [Create your first bot](/getting-started/create-your-first-bot/).
+
+## What it is
+
+A **regex** (regular expression) describes the shape of a value. The walkthrough creates a new bot, opens **Components**, selects the **Regex** tab and saves a regex called `zipcode` with the pattern `[0-9]{5}`. It does not train the bot or use the regex in a story.
+
+<Steps>
+
+1. **Open the Regex tab.**
+
+   In the left menu, open **Create**, then select **Components**.
+
+   <Shot src={s02aComponentsPage} alt="The Components page" caption="The Components page. The tabs Intents, Utterances, Actions, Slots, Slot Mappings, Lookup, Synonym and Regex are at the top." />
+
+   Select the **Regex** tab. It sits in the **Entity Extraction** group, next to **Lookup** and **Synonym**.
+
+   <Shot src={s02bRegexTab} alt="The Regex tab is empty" caption="The Regex tab is empty. It has a Search or add box and an Add New button." />
+
+2. **Add a regex.**
+
+   Select **Add New**. A form opens with a **Name** field and a **Regex** field.
+
+   <Shot src={s03aRegexForm} alt="The Regex form has a Name field, a Regex field and a Save button." caption="The Regex form has a Name field, a Regex field and a Save button." />
+
+   Type the name `zipcode`. In the **Regex** field type this pattern, which matches five digits in a row:
+
+   ```
+   [0-9]{5}
+   ```
+
+   <Shot src={s03bRegexFilled} alt="The name zipcode and the pattern [0-9](5) are typed in" caption="The name zipcode and the pattern [0-9](5) are typed in. The Save button is below." />
+
+   Select **Save**.
+
+   <Shot src={s03cRegexSaved} alt="A green Regex pattern added successfully! message appears and zipcode shows in the list on the left" caption="A green Regex pattern added successfully! message appears and zipcode shows in the list on the left. The Save button has become Update, and a red Delete button appears next to it." />
+
+</Steps>
+
+## Fields used
+
+| Field | Example value | What it does |
+| --- | --- | --- |
+| Name | `zipcode` | The name of the pattern. Names must be unique across **Lookup**, **Synonym** and **Regex**. |
+| Regex | `[0-9]{5}` | The pattern. This one matches exactly five digits. |
+
+## Result
+
+After you save, the regex is listed on the left and can be opened again.
+
+**Verified in the recording.** The form saved and `zipcode` showed in the list.
+## If something does not match
+
+### The message says the name has already been used
+
+A name used in **Lookup**, **Synonym** or **Regex** cannot be used again in any of them. Pick another name.
+
+### You cannot select Save
+
+Both **Name** and **Regex** are required fields.
+
+
+## What this guide does not cover
+
+- How the bot uses the regex when it reads a message was not tested: it needs an entity in the training phrases, and this guide does not train the bot.
+- Which regex syntax kAIron accepts beyond the one example was not checked.

@@ -2179,6 +2179,7 @@ mobile-starlight-toc a[aria-current='true'] { color: var(--sl-color-blue); }
 /* Videos on a phone: the swipeable filter row must not widen the page */
 .kn-vfilter { min-width: 0; max-width: 100%; }
 .kn-vfilter .kn-filter { max-width: 100%; min-width: 0; }
+@media (min-width: 40.01rem) { .kn-vfilter .kn-filter button { flex: 1 1 auto; text-align: center; } }
 @media (max-width: 40rem) { .kn-vfilter { overflow: hidden; } .kn-vfilter .kn-filter { overflow-x: auto; } }
 
 /* Home: common tasks and troubleshooting entry */

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400" fill="none" stroke="#000" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+<defs><g id="star"><path d="M20 5l4.6 9.6 10.4 1.4-7.6 7.3 1.9 10.3L20 28.5l-9.3 5.1 1.9-10.3L5 16l10.4-1.4z"/></g><g id="heart"><path d="M20 33S6 24.5 6 14.5C6 9.5 10 7 13.5 7c3 0 5.2 1.8 6.5 4 1.3-2.2 3.5-4 6.5-4C30 7 34 9.5 34 14.5 34 24.5 20 33 20 33z"/></g><g id="smile"><circle cx="20" cy="20" r="14"/><path d="M14 16.5v1.5M26 16.5v1.5M13 23c2 4 12 4 14 0"/></g><g id="camera"><rect x="5" y="12" width="30" height="21" rx="4"/><circle cx="20" cy="22.5" r="6"/><path d="M13 12l2.5-5h9l2.5 5"/></g><g id="cloud"><path d="M11 30a7 7 0 0 1-.5-13.9A9 9 0 0 1 28 14a7 7 0 0 1 1 14z"/></g><g id="note"><path d="M15 29V9l16-3v20"/><circle cx="11.5" cy="29" r="4"/><circle cx="27.5" cy="26" r="4"/></g><g id="phone"><rect x="11" y="4" width="18" height="32" rx="4"/><path d="M17 8h6M20 31h.01"/></g><g id="plane"><path d="M5 20L35 6 28 34 20 24 5 20zM20 24l15-18"/></g><g id="cup"><path d="M7 16h20v9a8 8 0 0 1-8 8h-4a8 8 0 0 1-8-8z"/><path d="M27 19h3a4 4 0 0 1 0 8h-3M13 6c-2 2 2 3 0 6M19 6c-2 2 2 3 0 6"/></g><g id="gift"><rect x="6" y="15" width="28" height="19" rx="2"/><path d="M4 11h32v4H4zM20 11v23M20 11c-4-7-11-5-8 0M20 11c4-7 11-5 8 0"/></g><g id="bulb"><path d="M14 28c0-4-5-6-5-12a11 11 0 0 1 22 0c0 6-5 8-5 12z"/><path d="M15 33h10M17 37h6"/></g><g id="key"><circle cx="12" cy="14" r="7"/><path d="M17 19l17 15M27 29l4-4M31 33l4-4"/></g><g id="clock"><circle cx="20" cy="20" r="15"/><path d="M20 10v10l7 4"/></g><g id="leaf"><path d="M6 34C6 16 16 6 34 6c0 18-10 28-28 28zM6 34L24 16"/></g><g id="sun"><circle cx="20" cy="20" r="7"/><path d="M20 3v5M20 32v5M3 20h5M32 20h5M8 8l3.5 3.5M28.5 28.5L32 32M8 32l3.5-3.5M28.5 11.5L32 8"/></g><g id="moon"><path d="M28 31A14 14 0 0 1 17 5a15 15 0 1 0 19 22 14 14 0 0 1-8 4z"/></g><g id="chat"><path d="M7 7h26a3 3 0 0 1 3 3v15a3 3 0 0 1-3 3H19l-8 7v-7H7a3 3 0 0 1-3-3V10a3 3 0 0 1 3-3z"/><path d="M12 15h16M12 21h10"/></g><g id="pizza"><path d="M6 8c18-5 30 5 30 5L20 36zM8 13c8-3 18 1 24 5"/><circle cx="17" cy="19" r="2"/><circle cx="24" cy="24" r="2"/></g><g id="mail"><rect x="4" y="9" width="32" height="22" rx="3"/><path d="M5 11l15 12 15-12"/></g><g id="ball"><circle cx="20" cy="20" r="15"/><path d="M5 20h30M20 5c-8 8-8 22 0 30M20 5c8 8 8 22 0 30"/></g><g id="cart"><path d="M4 7h6l4 20h18l3-13H12"/><circle cx="16" cy="33" r="2.5"/><circle cx="29" cy="33" r="2.5"/></g><g id="home"><path d="M5 19L20 6l15 13M9 17v17h22V17M17 34V24h6v10"/></g><g id="paw"><path d="M12 27c0-5 4-9 8-9s8 4 8 9c0 4-3 5-8 5s-8-1-8-5z"/><circle cx="9" cy="17" r="2.8"/><circle cx="16" cy="10" r="2.8"/><circle cx="25" cy="10" r="2.8"/><circle cx="32" cy="17" r="2.8"/></g><g id="bike"><circle cx="9" cy="27" r="7"/><circle cx="31" cy="27" r="7"/><path d="M9 27l7-14h8l7 14M16 13l5 14h-12M22 9h5"/></g></defs>
+<use href="#note" transform="translate(36.6 41.0) rotate(-25) scale(1.23) translate(-20 -20)"/>
+<use href="#mail" transform="translate(113.8 45.7) rotate(-25) scale(1.12) translate(-20 -20)"/>
+<use href="#paw" transform="translate(190.6 39.0) rotate(20) scale(1.12) translate(-20 -20)"/>
+<use href="#moon" transform="translate(272.7 43.8) rotate(-15) scale(0.99) translate(-20 -20)"/>
+<use href="#plane" transform="translate(355.9 36.3) rotate(-25) scale(0.98) translate(-20 -20)"/>
+<use href="#sun" transform="translate(44.8 114.7) rotate(-15) scale(1.11) translate(-20 -20)"/>
+<use href="#bike" transform="translate(130.4 123.3) rotate(10) scale(1.10) translate(-20 -20)"/>
+<use href="#home" transform="translate(209.4 117.6) rotate(-35) scale(1.13) translate(-20 -20)"/>
+<use href="#phone" transform="translate(293.4 115.0) rotate(0) scale(1.00) translate(-20 -20)"/>
+<use href="#ball" transform="translate(374.0 122.8) rotate(0) scale(1.11) translate(-20 -20)"/>
+<use href="#leaf" transform="translate(29.9 200.1) rotate(-15) scale(1.13) translate(-20 -20)"/>
+<use href="#chat" transform="translate(110.8 199.9) rotate(-25) scale(1.18) translate(-20 -20)"/>
+<use href="#cup" transform="translate(189.9 200.7) rotate(-35) scale(1.24) translate(-20 -20)"/>
+<use href="#star" transform="translate(272.8 202.3) rotate(20) scale(1.21) translate(-20 -20)"/>
+<use href="#gift" transform="translate(358.6 194.8) rotate(-25) scale(1.10) translate(-20 -20)"/>
+<use href="#key" transform="translate(49.7 282.0) rotate(-25) scale(1.23) translate(-20 -20)"/>
+<use href="#camera" transform="translate(127.7 280.9) rotate(30) scale(1.17) translate(-20 -20)"/>
+<use href="#pizza" transform="translate(207.4 278.6) rotate(30) scale(1.20) translate(-20 -20)"/>
+<use href="#smile" transform="translate(295.3 278.3) rotate(20) scale(1.05) translate(-20 -20)"/>
+<use href="#heart" transform="translate(364.7 283.2) rotate(-15) scale(0.99) translate(-20 -20)"/>
+<use href="#cart" transform="translate(33.8 365.0) rotate(10) scale(1.17) translate(-20 -20)"/>
+<use href="#clock" transform="translate(114.4 360.6) rotate(-15) scale(0.97) translate(-20 -20)"/>
+<use href="#cloud" transform="translate(199.4 357.3) rotate(10) scale(1.20) translate(-20 -20)"/>
+<use href="#bulb" transform="translate(277.2 358.6) rotate(-15) scale(1.25) translate(-20 -20)"/>
+<use href="#note" transform="translate(351.1 356.8) rotate(-15) scale(1.00) translate(-20 -20)"/>
+<g transform="translate(18.5 323.2) rotate(23)"><path d="M3 5l4-4M7 5l-4 4" /></g>
+<g transform="translate(118.9 68.2) rotate(68)"><path d="M3 5l4-4M7 5l-4 4" /></g>
+<g transform="translate(240.9 132.5) rotate(16)"><path d="M5 5v6M2 8h6"/></g>
+<g transform="translate(183.9 338.0) rotate(87)"><path d="M2 6c2-4 4 4 6 0"/></g>
+<g transform="translate(162.1 160.6) rotate(61)"><path d="M2 6c2-4 4 4 6 0"/></g>
+<g transform="translate(37.2 39.1) rotate(26)"><path d="M2 6c2-4 4 4 6 0"/></g>
+<g transform="translate(74.4 140.5) rotate(6)"><path d="M5 5v6M2 8h6"/></g>
+<g transform="translate(14.1 70.3) rotate(12)"><path d="M3 5l4-4M7 5l-4 4" /></g>
+<g transform="translate(242.3 40.2) rotate(26)"><path d="M2 6c2-4 4 4 6 0"/></g>
+<g transform="translate(69.3 107.8) rotate(44)"><path d="M3 5l4-4M7 5l-4 4" /></g>
+<g transform="translate(190.4 56.9) rotate(62)"><path d="M2 6c2-4 4 4 6 0"/></g>
+<g transform="translate(192.7 130.0) rotate(18)"><path d="M5 5v6M2 8h6"/></g>
+<g transform="translate(292.9 289.4) rotate(61)"><circle cx="5" cy="5" r="2"/></g>
+<g transform="translate(206.1 90.3) rotate(67)"><path d="M3 5l4-4M7 5l-4 4" /></g>
+<g transform="translate(68.5 216.1) rotate(3)"><path d="M3 5l4-4M7 5l-4 4" /></g>
+<g transform="translate(378.0 335.2) rotate(89)"><path d="M3 5l4-4M7 5l-4 4" /></g>
+<g transform="translate(206.8 351.9) rotate(45)"><circle cx="5" cy="5" r="2"/></g>
+<g transform="translate(212.1 303.8) rotate(42)"><circle cx="5" cy="5" r="2"/></g>
+<g transform="translate(242.1 307.3) rotate(24)"><circle cx="5" cy="5" r="2"/></g>
+<g transform="translate(318.4 289.2) rotate(29)"><circle cx="5" cy="5" r="2"/></g>
+<g transform="translate(206.6 146.3) rotate(3)"><path d="M5 5v6M2 8h6"/></g>
+<g transform="translate(307.9 189.7) rotate(24)"><path d="M3 5l4-4M7 5l-4 4" /></g>
+<g transform="translate(180.4 362.6) rotate(44)"><path d="M3 5l4-4M7 5l-4 4" /></g>
+<g transform="translate(44.0 52.0) rotate(60)"><circle cx="5" cy="5" r="2"/></g>
+<g transform="translate(139.6 193.5) rotate(78)"><path d="M5 5v6M2 8h6"/></g>
+<g transform="translate(192.4 256.9) rotate(82)"><path d="M5 5v6M2 8h6"/></g>
+</svg>

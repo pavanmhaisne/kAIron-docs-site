@@ -32,6 +32,7 @@ export default defineConfig({
 			head: [{ tag: 'script', content: "document.documentElement.classList.add('kn-js')" }],
 			tableOfContents: { minHeadingLevel: 2, maxHeadingLevel: 3 },
 			components: {
+				Head: './src/components/Head.astro',
 				Header: './src/components/Header.astro',
 				SiteTitle: './src/components/SiteTitle.astro',
 				Sidebar: './src/components/Sidebar.astro',
